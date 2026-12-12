@@ -2548,7 +2548,7 @@
       lastTime = time;
 
       // 2. เพิ่มการเลื่อนอัตโนมัติ (ความเร็ว 3% ต่อวินาที) *ปรับเลข 3 ได้
-      idleOffset = (idleOffset + delta * 3) % 100; 
+      idleOffset = (idleOffset + delta * 5) % 100; 
 
       // 3. ค่อยๆ ขยับตามการเอียงมือถือ (Lerp)
       currentTiltX += (targetTiltX - currentTiltX) * 0.08;
