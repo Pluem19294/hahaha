@@ -2536,7 +2536,7 @@
       let beta = event.beta || 0; 
       let gamma = event.gamma || 0;
 
-      const maxTilt = 20;
+      const maxTilt = 45;
       targetTiltY = Math.max(-maxTilt, Math.min(maxTilt, beta)) / maxTilt;
       targetTiltX = Math.max(-maxTilt, Math.min(maxTilt, gamma)) / maxTilt;
     }
@@ -2551,8 +2551,8 @@
       idleOffset = (idleOffset + delta * 1) % 100; 
 
       // 3. ค่อยๆ ขยับตามการเอียงมือถือ (Lerp)
-      currentTiltX += (targetTiltX - currentTiltX) * 0.05;
-      currentTiltY += (targetTiltY - currentTiltY) * 0.05;
+      currentTiltX += (targetTiltX - currentTiltX) * 0.08;
+      currentTiltY += (targetTiltY - currentTiltY) * 0.08;
 
       // 4. รวมการเอียง + การเลื่อนเอง (แบบทแยง)
       // 👇 ใช้เครื่องหมาย % 100 เพื่อให้ค่าวิ่งอยู่ระหว่าง 0-100 ตลอดเวลา ไม่หลุดขอบ
