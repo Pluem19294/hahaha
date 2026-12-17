@@ -1127,23 +1127,39 @@
       width: 100%; height: 100%;
       z-index: 10;
       
-      /* 👇 ใช้ linear-gradient ธรรมดา (ไม่มี repeating) เพื่อไม่ให้เกิดบล็อกซ้ำ */
-      /* ใส่สีให้ทแยงยาวๆ จากมุมซ้ายบนไปขวาล่าง */
-      background: linear-gradient(
-        135deg, 
+      /* 👇 สร้างสีรุ้ง 1 รอบแบบสมบูรณ์ (ม่วง -> แดง -> ม่วง) */
+      /* แล้วใช้ repeating เพื่อวนซ้ำ 5 รอบ (ทำให้เส้นสายดูถี่ขึ้น) */
+      background: repeating-linear-gradient(
+        65deg, 
         rgba(148, 0, 211, 0.5) 0%,     /* ม่วง */
-        rgba(0, 0, 255, 0.5) 15%,      /* น้ำเงิน */
-        rgba(0, 200, 255, 0.5) 30%,    /* ฟ้า */
-        rgba(0, 255, 0, 0.5) 45%,      /* เขียว */
-        rgba(255, 255, 0, 0.5) 60%,    /* เหลือง */
-        rgba(255, 127, 0, 0.5) 75%,    /* แสด */
-        rgba(255, 0, 0, 0.5) 90%,      /* แดง */
-        rgba(148, 0, 211, 0.5) 100%    /* วนกลับมาที่ม่วง */
+        rgba(0, 0, 255, 0.5) 5%,       /* น้ำเงิน */
+        rgba(0, 200, 255, 0.5) 10%,    /* ฟ้า */
+        rgba(0, 255, 0, 0.5) 15%,      /* เขียว */
+        rgba(255, 255, 0, 0.5) 20%,    /* เหลือง */
+        rgba(255, 127, 0, 0.5) 25%,    /* แสด */
+        rgba(255, 0, 0, 0.5) 30%,      /* แดง */
+        rgba(255, 0, 150, 0.5) 35%,    /* ชมพู */
+        rgba(148, 0, 211, 0.5) 40%,    /* กลับมาที่ม่วง (จบ 1 รอบ) */
+        
+        /* 👇 วนซ้ำรอบที่ 2 */
+        rgba(0, 0, 255, 0.5) 45%,
+        rgba(0, 200, 255, 0.5) 50%,
+        rgba(0, 255, 0, 0.5) 55%,
+        rgba(255, 255, 0, 0.5) 60%,
+        rgba(255, 127, 0, 0.5) 65%,
+        rgba(255, 0, 0, 0.5) 70%,
+        rgba(255, 0, 150, 0.5) 75%,
+        rgba(148, 0, 211, 0.5) 80%,
+
+        /* 👇 วนซ้ำรอบที่ 3 */
+        rgba(0, 0, 255, 0.5) 85%,
+        rgba(0, 200, 255, 0.5) 90%,
+        rgba(0, 255, 0, 0.5) 95%,
+        rgba(255, 255, 0, 0.5) 100%
       );
       
-      /* 👇 ขยายพื้นหลังให้ใหญ่ขึ้น (300%) เพื่อให้เส้นสายมันยืดยาว */
-      /* พอ Mask (รูปครุฑ) มาทับ มันจะเห็นสีเป็นเส้นยาวๆ ผ่านตรา ไม่เป็นมุม */
-      background-size: 300% 300%; 
+      /* 👇 ขยายพื้นหลังให้ใหญ่ขึ้น (200%) เพื่อไม่ให้สีถูกบีบจนเป็นมุม */
+      background-size: 200% 200%; 
       
       -webkit-mask-image: url('watermark.png');
       -webkit-mask-size: contain;
@@ -1154,9 +1170,8 @@
       mask-position: center;
       mask-repeat: no-repeat;
 
-      /* 👇 ใช้ soft-light หรือ overlay เพื่อให้สีกลืนกับบัตรแบบนุ่มนวล */
       mix-blend-mode: overlay; 
-      opacity: 0.6; 
+      opacity: 0.4; 
       
       transition: background-position 0.1s linear;
     }
@@ -2521,7 +2536,7 @@
       let beta = event.beta || 0; 
       let gamma = event.gamma || 0;
 
-      const maxTilt = 10;
+      const maxTilt = 60;
       targetTiltY = Math.max(-maxTilt, Math.min(maxTilt, beta)) / maxTilt;
       targetTiltX = Math.max(-maxTilt, Math.min(maxTilt, gamma)) / maxTilt;
     }
@@ -2533,11 +2548,11 @@
       lastTime = time;
 
       // 2. เพิ่มการเลื่อนอัตโนมัติ (ความเร็ว 3% ต่อวินาที) *ปรับเลข 3 ได้
-      idleOffset = (idleOffset + delta * 3) % 100; 
+      idleOffset = (idleOffset + delta * 15) % 100; 
 
       // 3. ค่อยๆ ขยับตามการเอียงมือถือ (Lerp)
-      currentTiltX += (targetTiltX - currentTiltX) * 0.2;
-      currentTiltY += (targetTiltY - currentTiltY) * 0.2;
+      currentTiltX += (targetTiltX - currentTiltX) * 0.07;
+      currentTiltY += (targetTiltY - currentTiltY) * 0.07;
 
       // 4. รวมการเอียง + การเลื่อนเอง (แบบทแยง)
       // 👇 ใช้เครื่องหมาย % 100 เพื่อให้ค่าวิ่งอยู่ระหว่าง 0-100 ตลอดเวลา ไม่หลุดขอบ
