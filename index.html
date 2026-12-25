@@ -1946,47 +1946,71 @@
       </div>
 
       <div class="setup-content">
-        <div class="form-group">
-          <label>ชื่อ-นามสกุล (ไทย) <span class="required">*</span></label>
-          <input type="text" class="form-input" id="inputNameTh" placeholder="เช่น นาย สมชาย ใจดี" value="นาย สมชาย ใจดี">
-        </div>
+  <!-- คำนำหน้า -->
+  <div class="form-group">
+    <label>คำนำหน้า <span class="required">*</span></label>
+    <select class="form-input" id="inputPrefixTh">
+      <option value="นาย">นาย</option>
+      <option value="นางสาว">นางสาว</option>
+      <option value="นาง">นาง</option>
+      <option value="ด.ช.">ด.ช.</option>
+      <option value="ด.ญ.">ด.ญ.</option>
+    </select>
+  </div>
 
-        <div class="form-group">
-          <label>ชื่อ-นามสกุล (อังกฤษ) <span class="required">*</span></label>
-          <input type="text" class="form-input" id="inputNameEn" placeholder="เช่น Mr. Somchai Jaidee" value="Mr. Somchai Jaidee">
-        </div>
+  <div class="form-row-double">
+    <div class="form-group">
+      <label>ชื่อ (ไทย) <span class="required">*</span></label>
+      <input type="text" class="form-input" id="inputFirstNameTh" placeholder="เช่น สมชาย" value="สมชาย">
+    </div>
+    <div class="form-group">
+      <label>นามสกุล (ไทย) <span class="required">*</span></label>
+      <input type="text" class="form-input" id="inputLastNameTh" placeholder="เช่น ใจดี" value="ใจดี">
+    </div>
+  </div>
 
-        <div class="form-group">
-          <label>เลขบัตรประชาชน <span class="required">*</span></label>
-          <input type="text" class="form-input" id="inputIdNumber" placeholder="เช่น 1-2345-67890-12-3" value="1-2345-67890-12-3">
-        </div>
+  <div class="form-row-double">
+    <div class="form-group">
+      <label>ชื่อ (อังกฤษ) <span class="required">*</span></label>
+      <input type="text" class="form-input" id="inputFirstNameEn" placeholder="เช่น Somchai" value="Somchai">
+    </div>
+    <div class="form-group">
+      <label>นามสกุล (อังกฤษ) <span class="required">*</span></label>
+      <input type="text" class="form-input" id="inputLastNameEn" placeholder="เช่น Jaidee" value="Jaidee">
+    </div>
+  </div>
 
-        <div class="form-group">
-          <label>ที่อยู่ <span class="required">*</span></label>
-          <textarea class="form-textarea" id="inputAddress" placeholder="บ้านเลขที่ หมู่ ถนน ตำบล อำเภอ จังหวัด">123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร</textarea>
-        </div>
+  <div class="form-group">
+    <label>เลขบัตรประชาชน <span class="required">*</span></label>
+    <input type="text" class="form-input" id="inputIdNumber" placeholder="เช่น 1-2345-67890-12-3" value="1-2345-67890-12-3">
+  </div>
 
-        <div class="form-group">
-          <label>วันเกิด <span class="required">*</span></label>
-          <input type="text" class="form-input" id="inputDob" placeholder="เช่น 1 ม.ค. 2530" value="1 ม.ค. 2530">
-        </div>
+  <div class="form-group">
+    <label>ที่อยู่ <span class="required">*</span></label>
+    <textarea class="form-textarea" id="inputAddress" placeholder="บ้านเลขที่ หมู่ ถนน ตำบล อำเภอ จังหวัด">123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร</textarea>
+  </div>
 
-        <div class="form-row-double">
-          <div class="form-group">
-            <label>วันออกบัตร <span class="required">*</span></label>
-            <input type="text" class="form-input" id="inputIssueDate" placeholder="เช่น 1 ม.ค. 2567" value="1 ม.ค. 2567">
-          </div>
-          <div class="form-group">
-            <label>วันหมดอายุ <span class="required">*</span></label>
-            <input type="text" class="form-input" id="inputExpiryDate" placeholder="เช่น 1 ม.ค. 2574" value="1 ม.ค. 2574">
-          </div>
-        </div>
+  <div class="form-group">
+    <label>วันเกิด (พ.ศ.) <span class="required">*</span></label>
+    <input type="text" class="form-input" id="inputDob" placeholder="เช่น 1 ม.ค. 2530" value="1 ม.ค. 2530">
+  </div>
 
-        <div class="setup-btn-bar">
-          <button class="btn-cancel" id="btnCancelSetup" onclick="closeEditPage()" style="display:none;">ยกเลิก</button>
-          <button class="btn-save" id="btnSaveSetup" onclick="submitSetupForm()">บันทึก & เข้าใช้งาน</button>
-        </div>
-      </div>
+  <div class="form-row-double">
+    <div class="form-group">
+      <label>วันออกบัตร (พ.ศ.) <span class="required">*</span></label>
+      <input type="text" class="form-input" id="inputIssueDate" placeholder="เช่น 1 ม.ค. 2567" value="1 ม.ค. 2567">
+    </div>
+    <div class="form-group">
+      <label>วันหมดอายุ (พ.ศ.) <span class="required">*</span></label>
+      <input type="text" class="form-input" id="inputExpiryDate" placeholder="เช่น 1 ม.ค. 2574" value="1 ม.ค. 2574">
+    </div>
+  </div>
+
+  <div class="setup-btn-bar">
+    <button class="btn-cancel" id="btnCancelSetup" onclick="closeEditPage()" style="display:none;">ยกเลิก</button>
+    <button class="btn-save" id="btnSaveSetup" onclick="submitSetupForm()">บันทึก & เข้าใช้งาน</button>
+  </div>
+</div>
     </div>
     <div class="bottom-nav">
       <div class="chat-fab" onclick="alert('เปิดแชทสอบถามเจ้าหน้าที่')">
@@ -2828,14 +2852,74 @@
     // 🌟 ระบบจัดการข้อมูลผู้ใช้ (Setup/Edit)
     // ==========================================
     const DEFAULT_USER_DATA = {
-      nameTh: "นาย สมชาย ใจดี",
-      nameEn: "Mr. Somchai Jaidee",
-      idNumber: "1-2345-67890-12-3",
-      address: "123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร",
-      dob: "1 ม.ค. 2530",
-      issueDate: "1 ม.ค. 2567",
-      expiryDate: "1 ม.ค. 2574"
-    };
+  prefixTh: "นาย",           // 👈 ใหม่: คำนำหน้า
+  firstNameTh: "สมชาย",      // 👈 ใหม่: ชื่อไทย
+  lastNameTh: "ใจดี",        // 👈 ใหม่: สกุลไทย
+  firstNameEn: "Somchai",    // 👈 ใหม่: ชื่ออังกฤษ
+  lastNameEn: "Jaidee",      // 👈 ใหม่: สกุลอังกฤษ
+  idNumber: "1-2345-67890-12-3",
+  address: "123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร",
+  dob: "1 ม.ค. 2530",
+  issueDate: "1 ม.ค. 2567",
+  expiryDate: "1 ม.ค. 2574",
+  // field เดิม (backward compat)
+  nameTh: "นาย สมชาย ใจดี",
+  nameEn: "Mr. Somchai Jaidee"
+};
+    // ==========================================
+// 🌟 Helper: แปลงวันที่ไทย พ.ศ. → อังกฤษ ค.ศ.
+// ==========================================
+const TH_MONTHS = {
+  "ม.ค.": { th: "ม.ค.", en: "Jan", full: "January", num: 1 },
+  "ก.พ.": { th: "ก.พ.", en: "Feb", full: "February", num: 2 },
+  "มี.ค.": { th: "มี.ค.", en: "Mar", full: "March", num: 3 },
+  "เม.ย.": { th: "เม.ย.", en: "Apr", full: "April", num: 4 },
+  "พ.ค.": { th: "พ.ค.", en: "May", full: "May", num: 5 },
+  "มิ.ย.": { th: "มิ.ย.", en: "Jun", full: "June", num: 6 },
+  "ก.ค.": { th: "ก.ค.", en: "Jul", full: "July", num: 7 },
+  "ส.ค.": { th: "ส.ค.", en: "Aug", full: "August", num: 8 },
+  "ก.ย.": { th: "ก.ย.", en: "Sep", full: "September", num: 9 },
+  "ต.ค.": { th: "ต.ค.", en: "Oct", full: "October", num: 10 },
+  "พ.ย.": { th: "พ.ย.", en: "Nov", full: "November", num: 11 },
+  "ธ.ค.": { th: "ธ.ค.", en: "Dec", full: "December", num: 12 }
+};
+
+/**
+ * รับ string เช่น "1 ม.ค. 2530"
+ * คืน { day, monthTh, monthEn, monthFull, yearTh, yearEn }
+ */
+function parseThaiDate(str) {
+  if (!str) return null;
+  const parts = str.trim().split(/\s+/);
+  if (parts.length < 3) return null;
+  const day = parseInt(parts[0], 10);
+  const monthKey = parts[1];
+  const yearTh = parseInt(parts[2], 10);
+  const m = TH_MONTHS[monthKey];
+  if (!m || isNaN(day) || isNaN(yearTh)) return null;
+  return {
+    day: day,
+    monthTh: m.th,
+    monthEn: m.en,
+    monthFull: m.full,
+    yearTh: yearTh,
+    yearEn: yearTh - 543
+  };
+}
+
+// คืน "9 May 2006" (ใช้ในบัตร)
+function formatDateEn(str) {
+  const d = parseThaiDate(str);
+  if (!d) return str;
+  return `${d.day} ${d.monthFull} ${d.yearEn}`;
+}
+
+// คืน "9 พ.ค. 2549" (ใช้ในบัตร)
+function formatDateTh(str) {
+  const d = parseThaiDate(str);
+  if (!d) return str;
+  return `${d.day} ${d.monthTh} ${d.yearTh}`;
+}
 
     let isEditMode = false;
 
@@ -2855,55 +2939,86 @@
     }
 
     function applyUserData(data) {
-      // Header ชื่อ
-      const headerName = document.querySelector('.user-text h1');
-      if (headerName) headerName.textContent = 'คุณ ' + (data.nameTh || DEFAULT_USER_DATA.nameTh);
+  // สร้างชื่อเต็มจาก parts (ถ้ามี) หรือ fallback
+  const fullNameTh = data.firstNameTh
+    ? `${data.prefixTh || ''} ${data.firstNameTh} ${data.lastNameTh || ''}`.trim()
+    : (data.nameTh || DEFAULT_USER_DATA.nameTh);
 
-      // หน้าข้อมูลบัตร (id-info)
-      const infoName = document.querySelector('.id-info-name');
-      const infoNameEn = document.querySelector('.id-info-name-en');
-      const infoNumber = document.querySelector('.id-info-number');
-      const infoRows = document.querySelectorAll('.id-info-row-value');
+  const fullNameNoPrefix = data.firstNameTh
+    ? `${data.firstNameTh} ${data.lastNameTh || ''}`.trim()
+    : fullNameTh.replace(/^(นาย|นางสาว|นาง|ด.ช.|ด.ญ\.?)\s*/, '');
 
-      if (infoName) infoName.textContent = data.nameTh || DEFAULT_USER_DATA.nameTh;
-      if (infoNameEn) infoNameEn.textContent = data.nameEn || DEFAULT_USER_DATA.nameEn;
-      if (infoNumber) infoNumber.textContent = data.idNumber || DEFAULT_USER_DATA.idNumber;
+  const fullNameEn = data.firstNameEn
+    ? `${data.firstNameEn} ${data.lastNameEn || ''}`.trim()
+    : (data.nameEn || DEFAULT_USER_DATA.nameEn);
 
-      if (infoRows.length >= 3) {
-        infoRows[0].textContent = data.address || DEFAULT_USER_DATA.address;
-        infoRows[1].textContent = data.dob || DEFAULT_USER_DATA.dob;
-        infoRows[2].textContent = data.issueDate || DEFAULT_USER_DATA.issueDate;
-        if (infoRows[3]) infoRows[3].textContent = data.expiryDate || DEFAULT_USER_DATA.expiryDate;
-      }
-    }
+  // 1. Header หน้าหลัก: "คุณ {ชื่อ} {สกุล}" (ไม่มีคำนำหน้า)
+  const headerName = document.querySelector('.user-text h1');
+  if (headerName) headerName.textContent = 'คุณ ' + fullNameNoPrefix;
 
-    function fillSetupForm(data) {
-      document.getElementById('inputNameTh').value = data.nameTh || '';
-      document.getElementById('inputNameEn').value = data.nameEn || '';
-      document.getElementById('inputIdNumber').value = data.idNumber || '';
-      document.getElementById('inputAddress').value = data.address || '';
-      document.getElementById('inputDob').value = data.dob || '';
-      document.getElementById('inputIssueDate').value = data.issueDate || '';
-      document.getElementById('inputExpiryDate').value = data.expiryDate || '';
-    }
+  // 2. หน้าข้อมูลบัตร (id-info)
+  const infoName = document.querySelector('.id-info-name');
+  const infoNameEn = document.querySelector('.id-info-name-en');
+  const infoNumber = document.querySelector('.id-info-number');
+  const infoRows = document.querySelectorAll('.id-info-row-value');
 
-    function submitSetupForm() {
-      const nameTh = document.getElementById('inputNameTh').value.trim();
-      const nameEn = document.getElementById('inputNameEn').value.trim();
-      const idNumber = document.getElementById('inputIdNumber').value.trim();
-      const address = document.getElementById('inputAddress').value.trim();
-      const dob = document.getElementById('inputDob').value.trim();
-      const issueDate = document.getElementById('inputIssueDate').value.trim();
-      const expiryDate = document.getElementById('inputExpiryDate').value.trim();
+  if (infoName) infoName.textContent = fullNameTh;
+  if (infoNameEn) infoNameEn.textContent = data.firstNameEn ? fullNameEn : (data.nameEn || DEFAULT_USER_DATA.nameEn);
+  if (infoNumber) infoNumber.textContent = data.idNumber || DEFAULT_USER_DATA.idNumber;
 
-      if (!nameTh || !nameEn || !idNumber || !address || !dob || !issueDate || !expiryDate) {
-        alert('กรุณากรอกข้อมูลให้ครบทุกช่อง');
-        return;
-      }
+  if (infoRows.length >= 3) {
+    infoRows[0].textContent = data.address || DEFAULT_USER_DATA.address;
+    infoRows[1].textContent = data.dob || DEFAULT_USER_DATA.dob;
+    infoRows[2].textContent = data.issueDate || DEFAULT_USER_DATA.issueDate;
+    if (infoRows[3]) infoRows[3].textContent = data.expiryDate || DEFAULT_USER_DATA.expiryDate;
+  }
 
-      saveUserData({ nameTh, nameEn, idNumber, address, dob, issueDate, expiryDate });
-      closeSetupPage();
-    }
+  // 3. 🆕 เรียก render บัตร (จะเขียนในเฟส 3)
+  if (typeof renderCardOverlay === 'function') renderCardOverlay(data);
+}
+
+function fillSetupForm(data) {
+  document.getElementById('inputPrefixTh').value = data.prefixTh || 'นาย';
+  document.getElementById('inputFirstNameTh').value = data.firstNameTh || '';
+  document.getElementById('inputLastNameTh').value = data.lastNameTh || '';
+  document.getElementById('inputFirstNameEn').value = data.firstNameEn || '';
+  document.getElementById('inputLastNameEn').value = data.lastNameEn || '';
+  document.getElementById('inputIdNumber').value = data.idNumber || '';
+  document.getElementById('inputAddress').value = data.address || '';
+  document.getElementById('inputDob').value = data.dob || '';
+  document.getElementById('inputIssueDate').value = data.issueDate || '';
+  document.getElementById('inputExpiryDate').value = data.expiryDate || '';
+}
+
+function submitSetupForm() {
+  const prefixTh = document.getElementById('inputPrefixTh').value;
+  const firstNameTh = document.getElementById('inputFirstNameTh').value.trim();
+  const lastNameTh = document.getElementById('inputLastNameTh').value.trim();
+  const firstNameEn = document.getElementById('inputFirstNameEn').value.trim();
+  const lastNameEn = document.getElementById('inputLastNameEn').value.trim();
+  const idNumber = document.getElementById('inputIdNumber').value.trim();
+  const address = document.getElementById('inputAddress').value.trim();
+  const dob = document.getElementById('inputDob').value.trim();
+  const issueDate = document.getElementById('inputIssueDate').value.trim();
+  const expiryDate = document.getElementById('inputExpiryDate').value.trim();
+
+  if (!firstNameTh || !lastNameTh || !firstNameEn || !lastNameEn || !idNumber || !address || !dob || !issueDate || !expiryDate) {
+    alert('กรุณากรอกข้อมูลให้ครบทุกช่อง');
+    return;
+  }
+
+  // สร้าง nameTh/nameEn แบบเต็ม (backward compat)
+  const nameTh = `${prefixTh} ${firstNameTh} ${lastNameTh}`.trim();
+  const nameEn = `${firstNameEn} ${lastNameEn}`.trim();
+
+  saveUserData({
+    prefixTh, firstNameTh, lastNameTh,
+    firstNameEn, lastNameEn,
+    idNumber, address, dob, issueDate, expiryDate,
+    nameTh, nameEn
+  });
+  closeSetupPage();
+}
 
     function openEditPage() {
       isEditMode = true;
