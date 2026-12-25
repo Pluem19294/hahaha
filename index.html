@@ -2168,24 +2168,24 @@
     }
 
     function setupLoop() {
-      const real = Array.from(carouselTrack.querySelectorAll('.banner'));
-      const first = real[0], last = real[real.length - 1];
+  const real = Array.from(carouselTrack.querySelectorAll('.banner'));
+  const first = real[0], last = real[real.length - 1];
 
-      const cloneLast = last.cloneNode(true);
-      cloneLast.id = 'bannerCloneBefore';
-      cloneLast.querySelector('.banner-bg-img').id = 'bannerImgCloneBefore';
-      cloneLast.querySelector('.banner-placeholder').id = 'bannerBgCloneBefore';
-      cloneLast.removeAttribute('onclick');
+  const cloneLast = last.cloneNode(true);
+  cloneLast.id = 'bannerCloneBefore';
+  const imgLast = cloneLast.querySelector('.banner-bg-img');
+  if (imgLast) imgLast.id = 'bannerImgCloneBefore';
+  cloneLast.removeAttribute('onclick');
 
-      const cloneFirst = first.cloneNode(true);
-      cloneFirst.id = 'bannerCloneAfter';
-      cloneFirst.querySelector('.banner-bg-img').id = 'bannerImgCloneAfter';
-      cloneFirst.querySelector('.banner-placeholder').id = 'bannerBgCloneAfter';
-      cloneFirst.removeAttribute('onclick');
+  const cloneFirst = first.cloneNode(true);
+  cloneFirst.id = 'bannerCloneAfter';
+  const imgFirst = cloneFirst.querySelector('.banner-bg-img');
+  if (imgFirst) imgFirst.id = 'bannerImgCloneAfter';
+  cloneFirst.removeAttribute('onclick');
 
-      carouselTrack.insertBefore(cloneLast, first);
-      carouselTrack.appendChild(cloneFirst);
-    }
+  carouselTrack.insertBefore(cloneLast, first);
+  carouselTrack.appendChild(cloneFirst);
+}
 
     function slideCenter(el) {
       return el.offsetLeft + el.offsetWidth / 2 - carouselWrapper.clientWidth / 2;
@@ -2623,7 +2623,7 @@
           } 
 
           try { localStorage.setItem('thaid_' + type, imageUrl); } catch (err) { console.warn(err); }
-          syncClones();
+          
         };
         reader.readAsDataURL(file);
       }
