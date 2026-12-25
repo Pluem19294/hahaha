@@ -1348,17 +1348,6 @@
 <body>
   <div id="privacy-screen" aria-hidden="true"></div>
 
-  <input type="file" id="uploadBanner1" accept="image/*" onchange="handleImageUpload(event, 'banner1')">
-  <input type="file" id="uploadBanner2" accept="image/*" onchange="handleImageUpload(event, 'banner2')">
-
-  <input type="file" id="uploadAnn1" accept="image/*" onchange="handleImageUpload(event, 'ann1')">
-  <input type="file" id="uploadAnn2" accept="image/*" onchange="handleImageUpload(event, 'ann2')">
-  <input type="file" id="uploadAnn3" accept="image/*" onchange="handleImageUpload(event, 'ann3')">
-  <input type="file" id="uploadAnn4" accept="image/*" onchange="handleImageUpload(event, 'ann4')">
-  <input type="file" id="uploadAnn5" accept="image/*" onchange="handleImageUpload(event, 'ann5')">
-  <input type="file" id="uploadAnn6" accept="image/*" onchange="handleImageUpload(event, 'ann6')">
-  <input type="file" id="uploadAnnBlue" accept="image/*" onchange="handleImageUpload(event, 'annBlue')">
-
   <input type="file" id="uploadAvatar" accept="image/*" onchange="handleImageUpload(event, 'avatar')">
   <input type="file" id="uploadIdFront" accept="image/*" onchange="handleImageUpload(event, 'front')">
   <input type="file" id="uploadIdBack" accept="image/*" onchange="handleImageUpload(event, 'back')">
@@ -1497,14 +1486,12 @@
 
         <div class="carousel-wrapper" id="bannerCarousel">
           <div class="carousel-track" id="carouselTrack">
-            <div class="banner" id="banner1" onclick="document.getElementById('uploadBanner1').click()">
-              <div class="banner-placeholder" id="bannerBg1"><i class="fa-solid fa-image"></i></div>
-              <img src="" alt="Banner 1" class="banner-bg-img" id="bannerImg1" style="display: none;">
-            </div>
-            <div class="banner" id="banner2" onclick="document.getElementById('uploadBanner2').click()">
-              <div class="banner-placeholder" id="bannerBg2"><i class="fa-solid fa-image"></i></div>
-              <img src="" alt="Banner 2" class="banner-bg-img" id="bannerImg2" style="display: none;">
-            </div>
+            <div class="banner" id="banner1">
+  <img src="banner1.jpg" alt="Banner 1" class="banner-bg-img" id="bannerImg1">
+</div>
+            <div class="banner" id="banner2">
+  <img src="banner2.jpg" alt="Banner 2" class="banner-bg-img" id="bannerImg2">
+</div>
           </div>
         </div>
 
@@ -1523,30 +1510,24 @@
           
                     <!-- 👇 เส้นคั่นลายไทย -->
           
-          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn1').click()">
-            <div class="banner-placeholder" id="annBg1"><i class="fa-solid fa-image"></i></div>
-            <img src="" alt="Announce 1" class="banner-bg-img" id="annImg1" style="display: none;">
-          </div>
-          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn2').click()">
-            <div class="banner-placeholder" id="annBg2"><i class="fa-solid fa-image"></i></div>
-            <img src="" alt="Announce 2" class="banner-bg-img" id="annImg2" style="display: none;">
-          </div>
-          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn3').click()">
-            <div class="banner-placeholder" id="annBg3"><i class="fa-solid fa-image"></i></div>
-            <img src="" alt="Announce 3" class="banner-bg-img" id="annImg3" style="display: none;">
-          </div>
-          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn4').click()">
-            <div class="banner-placeholder" id="annBg4"><i class="fa-solid fa-image"></i></div>
-            <img src="" alt="Announce 4" class="banner-bg-img" id="annImg4" style="display: none;">
-          </div>
-          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn5').click()">
-            <div class="banner-placeholder" id="annBg5"><i class="fa-solid fa-image"></i></div>
-            <img src="" alt="Announce 5" class="banner-bg-img" id="annImg5" style="display: none;">
-          </div>
-          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn6').click()">
-            <div class="banner-placeholder" id="annBg6"><i class="fa-solid fa-image"></i></div>
-            <img src="" alt="Announce 6" class="banner-bg-img" id="annImg6" style="display: none;">
-          </div>
+          <div class="announcement-vertical-box">
+  <img src="ann1.jpg" alt="Announce 1" class="banner-bg-img" id="annImg1">
+</div>
+          <div class="announcement-vertical-box">
+  <img src="ann2.jpg" alt="Announce 2" class="banner-bg-img" id="annImg2">
+</div>
+          <div class="announcement-vertical-box">
+  <img src="ann3.jpg" alt="Announce 3" class="banner-bg-img" id="annImg3">
+</div>
+          <div class="announcement-vertical-box">
+  <img src="ann4.jpg" alt="Announce 4" class="banner-bg-img" id="annImg4">
+</div>
+          <div class="announcement-vertical-box">
+  <img src="ann5.jpg" alt="Announce 5" class="banner-bg-img" id="annImg5">
+</div>
+          <div class="announcement-vertical-box">
+  <img src="ann6.jpg" alt="Announce 6" class="banner-bg-img" id="annImg6">
+</div>
         </div>
 
         <div style="height: 20px;"></div>
@@ -2278,20 +2259,7 @@
       });
     }
 
-    function syncClones() {
-      const pairs = [
-        ['bannerImg2', 'bannerBg2', 'bannerImgCloneBefore', 'bannerBgCloneBefore'],
-        ['bannerImg1', 'bannerBg1', 'bannerImgCloneAfter',  'bannerBgCloneAfter']
-      ];
-      pairs.forEach(([srcImg, srcBg, cImg, cBg]) => {
-        const a = document.getElementById(srcImg), b = document.getElementById(srcBg);
-        const ci = document.getElementById(cImg), cb = document.getElementById(cBg);
-        if (!a || !ci) return;
-        ci.src = a.src;
-        ci.style.display = a.style.display;
-        cb.style.display = b.style.display;
-      });
-    }
+
 
     let pinCode = "";
     const correctPin = "12345678";
@@ -2362,32 +2330,9 @@
       document.querySelector('.reset-btn').style.opacity = '1'; 
     }
 
-    function setSlotImage(type, url) {
-      let prefix, n;
-      
-      // ถ้าเป็น annBlue ให้กำหนดค่าพิเศษ
-      if (type === 'annBlue') {
-        prefix = 'ann';
-        n = 'Blue';
-      } else {
-        // ถ้าเป็นแบบเดิม (banner1, ann2) ให้ใช้วิธีเดิม
-        prefix = type.startsWith('banner') ? 'banner' : 'ann';
-        n = type.slice(-1);
-      }
-      
-      const img = document.getElementById(prefix + 'Img' + n);
-      const bg = document.getElementById(prefix + 'Bg' + n);
-      
-      if (!img || !bg) return;
-      
-      img.src = url;
-      img.style.display = 'block';
-      bg.style.display = 'none';
-    }
 
-    const SLOT_TYPES = ['banner1', 'banner2', 'ann1', 'ann2', 'ann3', 'ann4', 'ann5', 'ann6'];
 
-    function loadImagesFromStorage() {
+        function loadImagesFromStorage() {
       const savedAvatar = localStorage.getItem('thaid_avatar');
       const savedFront = localStorage.getItem('thaid_front');
       const savedBack = localStorage.getItem('thaid_back');
@@ -2410,18 +2355,7 @@
         hasBackImage = true;
       }
 
-      SLOT_TYPES.forEach(type => {
-        const saved = localStorage.getItem('thaid_' + type);
-        if (saved) setSlotImage(type, saved);
-      });
-            const savedAnn6 = localStorage.getItem('thaid_ann6');
-      if (savedAnn6) { 
-        document.getElementById('annImg6').src = savedAnn6; 
-        document.getElementById('annImg6').style.display = 'block'; 
-        document.getElementById('annBg6').style.display = 'none'; 
-      }
-
-      syncClones();
+      // 👇 ไม่มี SLOT_TYPES.forEach, savedAnn6, syncClones แล้ว
     }
 
     function handleCardClick(event) {
@@ -2686,9 +2620,7 @@
             img.style.display = 'block';
             document.getElementById('backUploadPrompt').style.display = 'none';
             hasBackImage = true;
-          } else if (SLOT_TYPES.includes(type)) {
-            setSlotImage(type, imageUrl);
-          }
+          } 
 
           try { localStorage.setItem('thaid_' + type, imageUrl); } catch (err) { console.warn(err); }
           syncClones();
