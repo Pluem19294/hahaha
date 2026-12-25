@@ -1215,6 +1215,132 @@
       transition: opacity 0.4s ease 0.2s !important; 
     }
 /* 👇 เพิ่มโค้ดนี้ต่อจากของเดิม (เพื่อแก้บั๊ก Safari) */
+    /* =========================================
+       🌟 สไตล์สำหรับหน้า "กรอก/แก้ไขข้อมูล" (Setup/Edit)
+       ========================================= */
+    .setup-page {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: #f4f5f9;
+      z-index: 700;
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .setup-page.active { display: flex !important; }
+    .setup-page::-webkit-scrollbar { display: none; }
+
+    .setup-header {
+      background: #303790;
+      padding: calc(env(safe-area-inset-top) + 15px) 20px 20px 20px;
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 10;
+      border-bottom-left-radius: 24px;
+      border-bottom-right-radius: 24px;
+    }
+    .setup-header-title {
+      flex: 1;
+      text-align: center;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+    }
+    .setup-content {
+      flex: 1;
+      padding: 20px 16px 100px 16px;
+      overflow-y: auto;
+    }
+    .setup-content::-webkit-scrollbar { display: none; }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      color: #333;
+      font-weight: 600;
+      margin-bottom: 6px;
+      padding-left: 4px;
+    }
+    .form-group label .required {
+      color: #e53935;
+    }
+    .form-input, .form-textarea {
+      width: 100%;
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 15px;
+      font-family: inherit;
+      color: #222;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: #303790;
+    }
+    .form-textarea {
+      resize: none;
+      min-height: 70px;
+      line-height: 1.4;
+    }
+    .form-row-double {
+      display: flex;
+      gap: 12px;
+    }
+    .form-row-double .form-group {
+      flex: 1;
+    }
+
+    .setup-btn-bar {
+      display: flex;
+      gap: 12px;
+      margin-top: 24px;
+      padding: 0 4px;
+    }
+    .btn-save {
+      flex: 1;
+      background: #303790;
+      color: white;
+      border: none;
+      border-radius: 30px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(48, 55, 144, 0.3);
+    }
+    .btn-save:active { transform: scale(0.97); }
+    .btn-cancel {
+      flex: 1;
+      background: #e5e7eb;
+      color: #555;
+      border: none;
+      border-radius: 30px;
+      padding: 16px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .btn-cancel:active { transform: scale(0.97); }
+
+    /* ไอคอนปุ่มตั้งค่า (แทนถังขยะ) */
+    .reset-btn.settings-mode {
+      background: rgba(48, 55, 144, 0.25);
+      border-color: rgba(48, 55, 144, 0.5);
+      opacity: 0.7;
+    }
+    .reset-btn.settings-mode:hover, .reset-btn.settings-mode:active {
+      background: #303790;
+      border-color: #303790;
+      opacity: 1;
+    }
 
   </style>
 </head>
@@ -1238,7 +1364,7 @@
 
   <div class="app-container">
 
-    <button class="reset-btn" onclick="resetImages()" title="ล้างรูปภาพทั้งหมด"><i class="fa-solid fa-trash-can"></i></button>
+        <button class="reset-btn settings-mode" onclick="openEditPage()" title="ตั้งค่า / แก้ไขข้อมูล"><i class="fa-solid fa-gear"></i></button>
 
     <header>
       <div class="header-top">
@@ -1826,7 +1952,60 @@
           </div>
         </div>
       </div>
+    <!-- =========================================
+         🌟 หน้า "กรอก/แก้ไขข้อมูล" (Setup/Edit)
+         ========================================= -->
+    <div id="page-setup" class="setup-page">
+      <div class="setup-header">
+        <button class="id-info-back-btn" id="setupBackBtn" onclick="closeEditPage()" style="display:none;">
+          <i class="fa-solid fa-chevron-left"></i>
+        </button>
+        <div class="setup-header-title" id="setupTitle">กรอกข้อมูลบัตรประชาชน</div>
+      </div>
 
+      <div class="setup-content">
+        <div class="form-group">
+          <label>ชื่อ-นามสกุล (ไทย) <span class="required">*</span></label>
+          <input type="text" class="form-input" id="inputNameTh" placeholder="เช่น นาย สมชาย ใจดี" value="นาย สมชาย ใจดี">
+        </div>
+
+        <div class="form-group">
+          <label>ชื่อ-นามสกุล (อังกฤษ) <span class="required">*</span></label>
+          <input type="text" class="form-input" id="inputNameEn" placeholder="เช่น Mr. Somchai Jaidee" value="Mr. Somchai Jaidee">
+        </div>
+
+        <div class="form-group">
+          <label>เลขบัตรประชาชน <span class="required">*</span></label>
+          <input type="text" class="form-input" id="inputIdNumber" placeholder="เช่น 1-2345-67890-12-3" value="1-2345-67890-12-3">
+        </div>
+
+        <div class="form-group">
+          <label>ที่อยู่ <span class="required">*</span></label>
+          <textarea class="form-textarea" id="inputAddress" placeholder="บ้านเลขที่ หมู่ ถนน ตำบล อำเภอ จังหวัด">123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร</textarea>
+        </div>
+
+        <div class="form-group">
+          <label>วันเกิด <span class="required">*</span></label>
+          <input type="text" class="form-input" id="inputDob" placeholder="เช่น 1 ม.ค. 2530" value="1 ม.ค. 2530">
+        </div>
+
+        <div class="form-row-double">
+          <div class="form-group">
+            <label>วันออกบัตร <span class="required">*</span></label>
+            <input type="text" class="form-input" id="inputIssueDate" placeholder="เช่น 1 ม.ค. 2567" value="1 ม.ค. 2567">
+          </div>
+          <div class="form-group">
+            <label>วันหมดอายุ <span class="required">*</span></label>
+            <input type="text" class="form-input" id="inputExpiryDate" placeholder="เช่น 1 ม.ค. 2574" value="1 ม.ค. 2574">
+          </div>
+        </div>
+
+        <div class="setup-btn-bar">
+          <button class="btn-cancel" id="btnCancelSetup" onclick="closeEditPage()" style="display:none;">ยกเลิก</button>
+          <button class="btn-save" id="btnSaveSetup" onclick="submitSetupForm()">บันทึก & เข้าใช้งาน</button>
+        </div>
+      </div>
+    </div>
     <div class="bottom-nav">
       <div class="chat-fab" onclick="alert('เปิดแชทสอบถามเจ้าหน้าที่')">
         <svg viewBox="0 0 24 24">
@@ -2121,6 +2300,9 @@
     let hasBackImage = false;
 
     window.onload = function() {
+      // 👇 เพิ่มบรรทัดนี้
+      checkFirstTime();
+      
       // 👇 เพิ่ม 3 บรรทัดนี้ เพื่อลบลายน้ำด้านหลังบัตรทิ้งถาวร
       const backWatermark = document.getElementById('watermarkBack');
       if (backWatermark) backWatermark.remove();
@@ -2714,6 +2896,129 @@
         document.getElementById('scanVideo').srcObject = null;
       }
     }
+        // ==========================================
+    // 🌟 ระบบจัดการข้อมูลผู้ใช้ (Setup/Edit)
+    // ==========================================
+    const DEFAULT_USER_DATA = {
+      nameTh: "นาย สมชาย ใจดี",
+      nameEn: "Mr. Somchai Jaidee",
+      idNumber: "1-2345-67890-12-3",
+      address: "123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร",
+      dob: "1 ม.ค. 2530",
+      issueDate: "1 ม.ค. 2567",
+      expiryDate: "1 ม.ค. 2574"
+    };
+
+    let isEditMode = false;
+
+    function loadUserData() {
+      try {
+        const raw = localStorage.getItem('thaid_user_data');
+        if (raw) return { ...DEFAULT_USER_DATA, ...JSON.parse(raw) };
+      } catch (e) { console.warn(e); }
+      return { ...DEFAULT_USER_DATA };
+    }
+
+    function saveUserData(data) {
+      try {
+        localStorage.setItem('thaid_user_data', JSON.stringify(data));
+      } catch (e) { console.warn(e); }
+      applyUserData(data);
+    }
+
+    function applyUserData(data) {
+      // Header ชื่อ
+      const headerName = document.querySelector('.user-text h1');
+      if (headerName) headerName.textContent = 'คุณ ' + (data.nameTh || DEFAULT_USER_DATA.nameTh);
+
+      // หน้าข้อมูลบัตร (id-info)
+      const infoName = document.querySelector('.id-info-name');
+      const infoNameEn = document.querySelector('.id-info-name-en');
+      const infoNumber = document.querySelector('.id-info-number');
+      const infoRows = document.querySelectorAll('.id-info-row-value');
+
+      if (infoName) infoName.textContent = data.nameTh || DEFAULT_USER_DATA.nameTh;
+      if (infoNameEn) infoNameEn.textContent = data.nameEn || DEFAULT_USER_DATA.nameEn;
+      if (infoNumber) infoNumber.textContent = data.idNumber || DEFAULT_USER_DATA.idNumber;
+
+      if (infoRows.length >= 3) {
+        infoRows[0].textContent = data.address || DEFAULT_USER_DATA.address;
+        infoRows[1].textContent = data.dob || DEFAULT_USER_DATA.dob;
+        infoRows[2].textContent = data.issueDate || DEFAULT_USER_DATA.issueDate;
+        if (infoRows[3]) infoRows[3].textContent = data.expiryDate || DEFAULT_USER_DATA.expiryDate;
+      }
+    }
+
+    function fillSetupForm(data) {
+      document.getElementById('inputNameTh').value = data.nameTh || '';
+      document.getElementById('inputNameEn').value = data.nameEn || '';
+      document.getElementById('inputIdNumber').value = data.idNumber || '';
+      document.getElementById('inputAddress').value = data.address || '';
+      document.getElementById('inputDob').value = data.dob || '';
+      document.getElementById('inputIssueDate').value = data.issueDate || '';
+      document.getElementById('inputExpiryDate').value = data.expiryDate || '';
+    }
+
+    function submitSetupForm() {
+      const nameTh = document.getElementById('inputNameTh').value.trim();
+      const nameEn = document.getElementById('inputNameEn').value.trim();
+      const idNumber = document.getElementById('inputIdNumber').value.trim();
+      const address = document.getElementById('inputAddress').value.trim();
+      const dob = document.getElementById('inputDob').value.trim();
+      const issueDate = document.getElementById('inputIssueDate').value.trim();
+      const expiryDate = document.getElementById('inputExpiryDate').value.trim();
+
+      if (!nameTh || !nameEn || !idNumber || !address || !dob || !issueDate || !expiryDate) {
+        alert('กรุณากรอกข้อมูลให้ครบทุกช่อง');
+        return;
+      }
+
+      saveUserData({ nameTh, nameEn, idNumber, address, dob, issueDate, expiryDate });
+      closeSetupPage();
+    }
+
+    function openEditPage() {
+      isEditMode = true;
+      const data = loadUserData();
+      fillSetupForm(data);
+      document.getElementById('setupTitle').textContent = 'แก้ไขข้อมูลบัตรประชาชน';
+      document.getElementById('setupBackBtn').style.display = 'flex';
+      document.getElementById('btnCancelSetup').style.display = 'block';
+      document.getElementById('btnSaveSetup').textContent = 'บันทึก';
+      document.getElementById('page-setup').classList.add('active');
+    }
+
+    function closeSetupPage() {
+      document.getElementById('page-setup').classList.remove('active');
+    }
+
+    function closeEditPage() {
+      if (isEditMode) {
+        closeSetupPage();
+        isEditMode = false;
+      }
+    }
+
+    function checkFirstTime() {
+      const raw = localStorage.getItem('thaid_user_data');
+      if (!raw) {
+        // ครั้งแรก → แสดงหน้า Setup
+        isEditMode = false;
+        fillSetupForm(DEFAULT_USER_DATA);
+        document.getElementById('setupTitle').textContent = 'กรอกข้อมูลบัตรประชาชน';
+        document.getElementById('setupBackBtn').style.display = 'none';
+        document.getElementById('btnCancelSetup').style.display = 'none';
+        document.getElementById('btnSaveSetup').textContent = 'บันทึก & เข้าใช้งาน';
+        document.getElementById('page-setup').classList.add('active');
+      } else {
+        applyUserData(loadUserData());
+      }
+    }
+
+    // เรียก checkFirstTime() ตอนโหลดหน้า
+    window.addEventListener('load', () => {
+      checkFirstTime();
+    });
   </script>
 </body>
 </html>
