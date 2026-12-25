@@ -1331,15 +1331,16 @@
     .btn-cancel:active { transform: scale(0.97); }
 
     /* ไอคอนปุ่มตั้งค่า (แทนถังขยะ) */
+    /* ปุ่มตั้งค่า (ซ่อน มองไม่เห็น แต่ยังกดได้) */
     .reset-btn.settings-mode {
-      background: rgba(48, 55, 144, 0.25);
-      border-color: rgba(48, 55, 144, 0.5);
-      opacity: 0.7;
+      background: transparent;
+      border-color: transparent;
+      opacity: 0;
     }
     .reset-btn.settings-mode:hover, .reset-btn.settings-mode:active {
-      background: #303790;
-      border-color: #303790;
-      opacity: 1;
+      background: transparent;
+      border-color: transparent;
+      opacity: 0;
     }
 
   </style>
@@ -1374,7 +1375,7 @@
           </div>
           <div class="user-text">
             <p>สวัสดี <span class="online-badge">ONLINE</span></p>
-            <h1>คุณ ปุญญพัฒน์ สนธิอาชา</h1>
+            <h1>คุณ สมชาย ใจดี</h1>
           </div>
         </div>
 
@@ -1638,32 +1639,32 @@
         <div class="id-info-number-box">
           <div class="id-info-number-label">เลขประจำตัวประชาชน</div>
           <!-- 👇 ใส่เลขบัตรของคุณตรงนี้ -->
-          <div class="id-info-number">1-5099-66645-48-2</div> 
+          <div class="id-info-number">1-2345-67890-12-3</div> 
         </div>
 
         <div class="id-info-data-box">
           <!-- 👇 ใส่ชื่อของคุณตรงนี้ -->
-          <div class="id-info-name">นาย ปุญญพัฒน์ สนธิอาชา</div>
-          <div class="id-info-name-en">Mr. Punyapat Sonethiarchar</div>
+          <div class="id-info-name">นาย สมชาย ใจดี</div>
+          <div class="id-info-name-en">Mr. Somchai Jaidee</div>
 
           <div class="id-info-row">
             <div class="id-info-row-label">ที่อยู่</div>
-            <div class="id-info-row-value">199/407 หมู่ที่ 4 ต.หนองหอย อ.เมืองเชียงใหม่ จ.เชียงใหม่</div>
+            <div class="id-info-row-value">123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร</div>
           </div>
 
           <div class="id-info-row">
             <div class="id-info-row-label">เกิดวันที่</div>
-            <div class="id-info-row-value">9 พ.ค. 2549</div>
+            <div class="id-info-row-value">1 ม.ค. 2530</div>
           </div>
 
           <div class="id-info-row id-info-row-double">
             <div>
               <div class="id-info-row-label">วันออกบัตร</div>
-              <div class="id-info-row-value">5 ม.ค. 2569</div>
+              <div class="id-info-row-value">1 ม.ค. 2567</div>
             </div>
             <div>
               <div class="id-info-row-label">วันที่หมดอายุ</div>
-              <div class="id-info-row-value">8 พ.ค. 2577</div>
+              <div class="id-info-row-value">1 ม.ค. 2574</div>
             </div>
           </div>
         </div>
@@ -2302,7 +2303,7 @@
     window.onload = function() {
       // 👇 เพิ่มบรรทัดนี้
       checkFirstTime();
-      
+
       // 👇 เพิ่ม 3 บรรทัดนี้ เพื่อลบลายน้ำด้านหลังบัตรทิ้งถาวร
       const backWatermark = document.getElementById('watermarkBack');
       if (backWatermark) backWatermark.remove();
@@ -2697,12 +2698,7 @@
       event.target.value = '';
     }
 
-        function resetImages() {
-      if (confirm('คุณต้องการล้างรูปภาพทั้งหมดและเริ่มต้นใหม่หรือไม่?')) {
-        ['avatar', 'front', 'back', ...SLOT_TYPES].forEach(k => localStorage.removeItem('thaid_' + k));
-        location.reload();
-      }
-    } // 👈 ปิดฟังก์ชัน resetImages ตรงนี้
+    
     // ==========================================
     // 🌟 ระบบเอียงลายน้ำตามมือถือ (Smooth Lerp + Gyroscope)
     // ==========================================
