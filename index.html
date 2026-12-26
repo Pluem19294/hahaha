@@ -1215,223 +1215,22 @@
       transition: opacity 0.4s ease 0.2s !important; 
     }
 /* 👇 เพิ่มโค้ดนี้ต่อจากของเดิม (เพื่อแก้บั๊ก Safari) */
-    /* =========================================
-       🌟 สไตล์สำหรับหน้า "กรอก/แก้ไขข้อมูล" (Setup/Edit)
-       ========================================= */
-    .setup-page {
-      display: none;
-      position: fixed;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: #f4f5f9;
-      z-index: 700;
-      flex-direction: column;
-      overflow-y: auto;
-    }
-    .setup-page.active { display: flex !important; }
-    .setup-page::-webkit-scrollbar { display: none; }
-
-    .setup-header {
-      background: #303790;
-      padding: calc(env(safe-area-inset-top) + 15px) 20px 20px 20px;
-      display: flex;
-      align-items: center;
-      position: relative;
-      z-index: 10;
-      border-bottom-left-radius: 24px;
-      border-bottom-right-radius: 24px;
-    }
-    .setup-header-title {
-      flex: 1;
-      text-align: center;
-      color: white;
-      font-size: 18px;
-      font-weight: 600;
-    }
-    .setup-content {
-      flex: 1;
-      padding: 20px 16px 100px 16px;
-      overflow-y: auto;
-    }
-    .setup-content::-webkit-scrollbar { display: none; }
-
-    .form-group {
-      margin-bottom: 16px;
-    }
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      color: #333;
-      font-weight: 600;
-      margin-bottom: 6px;
-      padding-left: 4px;
-    }
-    .form-group label .required {
-      color: #e53935;
-    }
-    .form-input, .form-textarea {
-      width: 100%;
-      background: #ffffff;
-      border: 1.5px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 14px 16px;
-      font-size: 15px;
-      font-family: inherit;
-      color: #222;
-      transition: border-color 0.2s;
-      outline: none;
-    }
-    .form-input:focus, .form-textarea:focus {
-      border-color: #303790;
-    }
-    .form-textarea {
-      resize: none;
-      min-height: 70px;
-      line-height: 1.4;
-    }
-    .form-row-double {
-      display: flex;
-      gap: 12px;
-    }
-    .form-row-double .form-group {
-      flex: 1;
-    }
-
-    .setup-btn-bar {
-      display: flex;
-      gap: 12px;
-      margin-top: 24px;
-      padding: 0 4px;
-    }
-    .btn-save {
-      flex: 1;
-      background: #303790;
-      color: white;
-      border: none;
-      border-radius: 30px;
-      padding: 16px;
-      font-size: 16px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-      box-shadow: 0 4px 10px rgba(48, 55, 144, 0.3);
-    }
-    .btn-save:active { transform: scale(0.97); }
-    .btn-cancel {
-      flex: 1;
-      background: #e5e7eb;
-      color: #555;
-      border: none;
-      border-radius: 30px;
-      padding: 16px;
-      font-size: 16px;
-      font-weight: 600;
-      font-family: inherit;
-      cursor: pointer;
-    }
-    .btn-cancel:active { transform: scale(0.97); }
-    /* =========================================
-   🌟 บัตร Render (ข้อความทับบนพื้นหลัง)
-   ========================================= */
-.card-render {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  container-type: size;   /* 👈 สำคัญ! */
-  pointer-events: none;
-  z-index: 3;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.card-render .cr {
-  position: absolute;
-  color: #111;
-  font-family: 'LINE Seed Sans TH', sans-serif;
-  font-weight: 700;
-  line-height: 1.1;
-  white-space: nowrap;
-  font-size: calc(var(--fs) * 1cqw);
-}
-/* 👇 ซ่อนข้อความทั้งหมดเมื่อพลิกไปหลังบัตร */
-.card-inner.is-flipped .card-render {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  transition: opacity 0.2s ease;
-}
-
-/* 👇 ปิดการมองเห็นด้านหลัง (กัน mirror) */
-.card-render {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-
-/* =========================================
-   🌟 บัตร Render — พิกัดวัดพิกเซลจากภาพจริง 1056×668
-   ========================================= */
-.cr-idnum     { --fs: 3.6; left: 42.0%; top: 11.5%; color: #111; font-weight: 700; }
-.cr-thname    { --fs: 3.9; left: 30.5%; top: 19.3%; color: #111; font-weight: 700; }
-.cr-enfirst   { --fs: 3.4; left: 42.0%; top: 27.5%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.cr-enlast    { --fs: 3.4; left: 42.0%; top: 31.6%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.cr-dob-th    { --fs: 3.6; left: 44.5%; top: 37.6%; color: #111; font-weight: 700; }
-.cr-dob-en    { --fs: 3.4; left: 44.5%; top: 42.6%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.cr-address   { --fs: 3.5; left: 20.5%; top: 47.6%; color: #111; white-space: normal; width: 58%; line-height: 1.35; font-weight: 700; }
-.cr-issue-th  { --fs: 2.8; left: 12.0%; top: 75.5%; color: #111; font-weight: 700; }
-.cr-issue-en  { --fs: 2.6; left: 12.0%; top: 84.0%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.cr-expiry-th { --fs: 2.8; left: 55.5%; top: 75.5%; color: #111; font-weight: 700; }
-.cr-expiry-en { --fs: 2.6; left: 55.5%; top: 84.0%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-/* =========================================
-   🌟 บัตรหลัง Render (ข้อความทับหลังบัตร)
-   ========================================= */
-.card-render-back {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  container-type: size;
-  pointer-events: none;
-  z-index: 3;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-
-.card-render-back .crb {
-  position: absolute;
-  color: #555;
-  font-family: 'LINE Seed Sans TH', sans-serif;
-  font-weight: 600;
-  line-height: 1.1;
-  white-space: nowrap;
-  font-size: calc(var(--fs) * 1cqw);
-  letter-spacing: 0.5px;
-}
-
-/* เลขรหัสหลังบัตร (JC4-1982271-67) */
-.crb-serial {
-  --fs: 3.2;
-  left: 35.0%;
-  top: 64.0%;
-  color: #555;
-}
-
-    /* ไอคอนปุ่มตั้งค่า (แทนถังขยะ) */
-    /* ปุ่มตั้งค่า (ซ่อน มองไม่เห็น แต่ยังกดได้) */
-    .reset-btn.settings-mode {
-      background: transparent;
-      border-color: transparent;
-      opacity: 0;
-    }
-    .reset-btn.settings-mode:hover, .reset-btn.settings-mode:active {
-      background: transparent;
-      border-color: transparent;
-      opacity: 0;
-    }
 
   </style>
 </head>
 <body>
   <div id="privacy-screen" aria-hidden="true"></div>
+
+  <input type="file" id="uploadBanner1" accept="image/*" onchange="handleImageUpload(event, 'banner1')">
+  <input type="file" id="uploadBanner2" accept="image/*" onchange="handleImageUpload(event, 'banner2')">
+
+  <input type="file" id="uploadAnn1" accept="image/*" onchange="handleImageUpload(event, 'ann1')">
+  <input type="file" id="uploadAnn2" accept="image/*" onchange="handleImageUpload(event, 'ann2')">
+  <input type="file" id="uploadAnn3" accept="image/*" onchange="handleImageUpload(event, 'ann3')">
+  <input type="file" id="uploadAnn4" accept="image/*" onchange="handleImageUpload(event, 'ann4')">
+  <input type="file" id="uploadAnn5" accept="image/*" onchange="handleImageUpload(event, 'ann5')">
+  <input type="file" id="uploadAnn6" accept="image/*" onchange="handleImageUpload(event, 'ann6')">
+  <input type="file" id="uploadAnnBlue" accept="image/*" onchange="handleImageUpload(event, 'annBlue')">
 
   <input type="file" id="uploadAvatar" accept="image/*" onchange="handleImageUpload(event, 'avatar')">
   <input type="file" id="uploadIdFront" accept="image/*" onchange="handleImageUpload(event, 'front')">
@@ -1439,7 +1238,7 @@
 
   <div class="app-container">
 
-        <button class="reset-btn settings-mode" onclick="openEditPage()" title="ตั้งค่า / แก้ไขข้อมูล"><i class="fa-solid fa-gear"></i></button>
+    <button class="reset-btn" onclick="resetImages()" title="ล้างรูปภาพทั้งหมด"><i class="fa-solid fa-trash-can"></i></button>
 
     <header>
       <div class="header-top">
@@ -1449,7 +1248,7 @@
           </div>
           <div class="user-text">
             <p>สวัสดี <span class="online-badge">ONLINE</span></p>
-            <h1>คุณ สมชาย ใจดี</h1>
+            <h1>คุณ ณัฐพัชร์ พรรัชฎากุล</h1>
           </div>
         </div>
 
@@ -1466,7 +1265,7 @@
           <div class="card-inner" id="myIdCard" onclick="handleCardClick(event)">
 
             <div class="card-front">
-              <img src="card-bg.webp" alt="Front ID" class="card-image" id="idFrontImg" style="display: block;">
+              <img src="" alt="Front ID" class="card-image" id="idFrontImg" style="background: #e2e8f0; display: none;">
                                            <!-- 👇 ลายน้ำแบบโฮโลแกรม -->
               <div class="watermark-container" id="watermark">
                 <div class="watermark-holo" id="watermarkHolo"></div>
@@ -1474,24 +1273,10 @@
               </div>
 
 
-              <div id="frontUploadPrompt" style="display:none; position: absolute; top:0; left:0; width:100%; height:100%;">
-  <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
-  <p style="font-size: 14px;">คลิกเพื่ออัปโหลดรูปบัตรด้านหน้า</p>
-</div>
-              <!-- 🆕 ข้อความทับบนพื้นหลังบัตร -->
-<div class="card-render" id="cardRender">
-  <div class="cr cr-idnum" id="crIdNum"></div>
-  <div class="cr cr-thname" id="crThName"></div>
-  <div class="cr cr-enfirst" id="crEnFirst"></div>
-  <div class="cr cr-enlast" id="crEnLast"></div>
-  <div class="cr cr-dob-th" id="crDobTh"></div>
-  <div class="cr cr-dob-en" id="crDobEn"></div>
-  <div class="cr cr-address" id="crAddress"></div>
-  <div class="cr cr-issue-th" id="crIssueTh"></div>
-  <div class="cr cr-issue-en" id="crIssueEn"></div>
-  <div class="cr cr-expiry-th" id="crExpiryTh"></div>
-  <div class="cr cr-expiry-en" id="crExpiryEn"></div>
-</div>
+              <div id="frontUploadPrompt" style="position: absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; background: #f1f5f9; color:#64748b;">
+                <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
+                <p style="font-size: 14px;">คลิกเพื่ออัปโหลดรูปบัตรด้านหน้า</p>
+              </div>
 
               <div class="lock-overlay" id="lockScreen" onclick="showPinModal(event)">
                 <svg class="lock-icon-svg" viewBox="0 0 24 24">
@@ -1502,13 +1287,14 @@
             </div>
 
             <div class="card-back">
-  <img src="card-bg-back.JPG" alt="Back ID" class="card-image" id="idBackImg" style="display: block;">
+              <img src="" alt="Back ID" class="card-image" id="idBackImg" style="background: #e2e8f0; display: none;">
 
-  <!-- 🆕 ข้อความทับบนหลังบัตร -->
-  <div class="card-render-back" id="cardRenderBack">
-    <div class="crb crb-serial" id="crbSerial"></div>
-  </div>
-</div>
+              <div id="backUploadPrompt" style="position: absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; background: #f1f5f9; color:#64748b;">
+                <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
+                <p style="font-size: 14px;">คลิกเพื่ออัปโหลดรูปบัตรด้านหลัง</p>
+              </div>
+
+            </div>
 
           </div>
         </div>
@@ -1584,12 +1370,14 @@
 
         <div class="carousel-wrapper" id="bannerCarousel">
           <div class="carousel-track" id="carouselTrack">
-            <div class="banner" id="banner1">
-  <img src="banner1.PNG" alt="Banner 1" class="banner-bg-img" id="bannerImg1">
-</div>
-            <div class="banner" id="banner2">
-  <img src="banner2.PNG" alt="Banner 2" class="banner-bg-img" id="bannerImg2">
-</div>
+            <div class="banner" id="banner1" onclick="document.getElementById('uploadBanner1').click()">
+              <div class="banner-placeholder" id="bannerBg1"><i class="fa-solid fa-image"></i></div>
+              <img src="" alt="Banner 1" class="banner-bg-img" id="bannerImg1" style="display: none;">
+            </div>
+            <div class="banner" id="banner2" onclick="document.getElementById('uploadBanner2').click()">
+              <div class="banner-placeholder" id="bannerBg2"><i class="fa-solid fa-image"></i></div>
+              <img src="" alt="Banner 2" class="banner-bg-img" id="bannerImg2" style="display: none;">
+            </div>
           </div>
         </div>
 
@@ -1608,24 +1396,30 @@
           
                     <!-- 👇 เส้นคั่นลายไทย -->
           
-          <div class="announcement-vertical-box">
-  <img src="ann1.PNG" alt="Announce 1" class="banner-bg-img" id="annImg1">
-</div>
-          <div class="announcement-vertical-box">
-  <img src="ann2.PNG" alt="Announce 2" class="banner-bg-img" id="annImg2">
-</div>
-          <div class="announcement-vertical-box">
-  <img src="ann3.PNG" alt="Announce 3" class="banner-bg-img" id="annImg3">
-</div>
-          <div class="announcement-vertical-box">
-  <img src="ann4.PNG" alt="Announce 4" class="banner-bg-img" id="annImg4">
-</div>
-          <div class="announcement-vertical-box">
-  <img src="ann5.PNG" alt="Announce 5" class="banner-bg-img" id="annImg5">
-</div>
-          <div class="announcement-vertical-box">
-  <img src="ann6.PNG" alt="Announce 6" class="banner-bg-img" id="annImg6">
-</div>
+          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn1').click()">
+            <div class="banner-placeholder" id="annBg1"><i class="fa-solid fa-image"></i></div>
+            <img src="" alt="Announce 1" class="banner-bg-img" id="annImg1" style="display: none;">
+          </div>
+          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn2').click()">
+            <div class="banner-placeholder" id="annBg2"><i class="fa-solid fa-image"></i></div>
+            <img src="" alt="Announce 2" class="banner-bg-img" id="annImg2" style="display: none;">
+          </div>
+          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn3').click()">
+            <div class="banner-placeholder" id="annBg3"><i class="fa-solid fa-image"></i></div>
+            <img src="" alt="Announce 3" class="banner-bg-img" id="annImg3" style="display: none;">
+          </div>
+          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn4').click()">
+            <div class="banner-placeholder" id="annBg4"><i class="fa-solid fa-image"></i></div>
+            <img src="" alt="Announce 4" class="banner-bg-img" id="annImg4" style="display: none;">
+          </div>
+          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn5').click()">
+            <div class="banner-placeholder" id="annBg5"><i class="fa-solid fa-image"></i></div>
+            <img src="" alt="Announce 5" class="banner-bg-img" id="annImg5" style="display: none;">
+          </div>
+          <div class="announcement-vertical-box" onclick="document.getElementById('uploadAnn6').click()">
+            <div class="banner-placeholder" id="annBg6"><i class="fa-solid fa-image"></i></div>
+            <img src="" alt="Announce 6" class="banner-bg-img" id="annImg6" style="display: none;">
+          </div>
         </div>
 
         <div style="height: 20px;"></div>
@@ -1718,32 +1512,32 @@
         <div class="id-info-number-box">
           <div class="id-info-number-label">เลขประจำตัวประชาชน</div>
           <!-- 👇 ใส่เลขบัตรของคุณตรงนี้ -->
-          <div class="id-info-number">1-2345-67890-12-3</div> 
+          <div class="id-info-number">1-2090-00350-77-4</div> 
         </div>
 
         <div class="id-info-data-box">
           <!-- 👇 ใส่ชื่อของคุณตรงนี้ -->
-          <div class="id-info-name">นาย สมชาย ใจดี</div>
-          <div class="id-info-name-en">Mr. Somchai Jaidee</div>
+          <div class="id-info-name">นาย ณัฐพัชร์ พรรัชฎากุล</div>
+          <div class="id-info-name-en">Mr. Natphat Ponratchadakul</div>
 
           <div class="id-info-row">
             <div class="id-info-row-label">ที่อยู่</div>
-            <div class="id-info-row-value">123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร</div>
+            <div class="id-info-row-value">12/11 หมู่ที่ 5 ต.บางสมัคร อ.บางปะกง จ.ฉะเชิงเทรา</div>
           </div>
 
           <div class="id-info-row">
             <div class="id-info-row-label">เกิดวันที่</div>
-            <div class="id-info-row-value">1 ม.ค. 2530</div>
+            <div class="id-info-row-value">1 ต.ค. 2549</div>
           </div>
 
           <div class="id-info-row id-info-row-double">
             <div>
               <div class="id-info-row-label">วันออกบัตร</div>
-              <div class="id-info-row-value">1 ม.ค. 2567</div>
+              <div class="id-info-row-value">10 ม.ค. 2567</div>
             </div>
             <div>
               <div class="id-info-row-label">วันที่หมดอายุ</div>
-              <div class="id-info-row-value">1 ม.ค. 2574</div>
+              <div class="id-info-row-value">30 ก.ย. 2575</div>
             </div>
           </div>
         </div>
@@ -2032,89 +1826,7 @@
           </div>
         </div>
       </div>
-    <!-- =========================================
-         🌟 หน้า "กรอก/แก้ไขข้อมูล" (Setup/Edit)
-         ========================================= -->
-    <div id="page-setup" class="setup-page">
-      <div class="setup-header">
-        <button class="id-info-back-btn" id="setupBackBtn" onclick="closeEditPage()" style="display:none;">
-          <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <div class="setup-header-title" id="setupTitle">กรอกข้อมูลบัตรประชาชน</div>
-      </div>
 
-      <div class="setup-content">
-  <!-- คำนำหน้า -->
-  <div class="form-group">
-    <label>คำนำหน้า <span class="required">*</span></label>
-    <select class="form-input" id="inputPrefixTh">
-      <option value="นาย">นาย</option>
-      <option value="นางสาว">นางสาว</option>
-      <option value="นาง">นาง</option>
-      <option value="ด.ช.">ด.ช.</option>
-      <option value="ด.ญ.">ด.ญ.</option>
-    </select>
-  </div>
-
-  <div class="form-row-double">
-    <div class="form-group">
-      <label>ชื่อ (ไทย) <span class="required">*</span></label>
-      <input type="text" class="form-input" id="inputFirstNameTh" placeholder="เช่น สมชาย" value="สมชาย">
-    </div>
-    <div class="form-group">
-      <label>นามสกุล (ไทย) <span class="required">*</span></label>
-      <input type="text" class="form-input" id="inputLastNameTh" placeholder="เช่น ใจดี" value="ใจดี">
-    </div>
-  </div>
-
-  <div class="form-row-double">
-    <div class="form-group">
-      <label>ชื่อ (อังกฤษ) <span class="required">*</span></label>
-      <input type="text" class="form-input" id="inputFirstNameEn" placeholder="เช่น Somchai" value="Somchai">
-    </div>
-    <div class="form-group">
-      <label>นามสกุล (อังกฤษ) <span class="required">*</span></label>
-      <input type="text" class="form-input" id="inputLastNameEn" placeholder="เช่น Jaidee" value="Jaidee">
-    </div>
-  </div>
-
-  <div class="form-group">
-    <label>เลขบัตรประชาชน <span class="required">*</span></label>
-    <input type="text" class="form-input" id="inputIdNumber" placeholder="เช่น 1-2345-67890-12-3" value="1-2345-67890-12-3">
-  </div>
-
-  <div class="form-group">
-    <label>ที่อยู่ <span class="required">*</span></label>
-    <textarea class="form-textarea" id="inputAddress" placeholder="บ้านเลขที่ หมู่ ถนน ตำบล อำเภอ จังหวัด">123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร</textarea>
-  </div>
-
-  <div class="form-group">
-    <label>วันเกิด (พ.ศ.) <span class="required">*</span></label>
-    <input type="text" class="form-input" id="inputDob" placeholder="เช่น 1 ม.ค. 2530" value="1 ม.ค. 2530">
-  </div>
-
-  <div class="form-row-double">
-    <div class="form-group">
-      <label>วันออกบัตร (พ.ศ.) <span class="required">*</span></label>
-      <input type="text" class="form-input" id="inputIssueDate" placeholder="เช่น 1 ม.ค. 2567" value="1 ม.ค. 2567">
-    </div>
-    <div class="form-group">
-      <label>วันหมดอายุ (พ.ศ.) <span class="required">*</span></label>
-      <input type="text" class="form-input" id="inputExpiryDate" placeholder="เช่น 1 ม.ค. 2574" value="1 ม.ค. 2574">
-    </div>
-    <!-- 🆕 เลขรหัสหลังบัตร (Card Serial) -->
-<div class="form-group">
-  <label>เลขรหัสหลังบัตร <span class="required">*</span></label>
-  <input type="text" class="form-input" id="inputCardSerial" placeholder="เช่น JC4-1982271-67" value="JC4-1982271-67">
-</div>
-  </div>
-
-  <div class="setup-btn-bar">
-    <button class="btn-cancel" id="btnCancelSetup" onclick="closeEditPage()" style="display:none;">ยกเลิก</button>
-    <button class="btn-save" id="btnSaveSetup" onclick="submitSetupForm()">บันทึก & เข้าใช้งาน</button>
-  </div>
-</div>
-    </div>
     <div class="bottom-nav">
       <div class="chat-fab" onclick="alert('เปิดแชทสอบถามเจ้าหน้าที่')">
         <svg viewBox="0 0 24 24">
@@ -2191,36 +1903,17 @@
       <div class="expand-zoom-layer" id="expandZoomLayer">
         <div class="expand-card-inner" id="expandedCard">
           <div class="expand-card-front">
-  <img src="" alt="Expanded Front" class="expand-card-image" id="expandedFrontImg" draggable="false">
-
-  <div class="watermark-container" id="watermarkExpanded">
-    <div class="watermark-holo" id="watermarkHoloExpanded"></div>
-    <img src="watermark.png" alt="Watermark Expanded" class="watermark-img">
-  </div>
-
-  <!-- 🆕 ข้อความทับตอนขยาย -->
-  <div class="card-render" id="expandedCardRender">
-    <div class="cr cr-idnum" id="exCrIdNum"></div>
-    <div class="cr cr-thname" id="exCrThName"></div>
-    <div class="cr cr-enfirst" id="exCrEnFirst"></div>
-    <div class="cr cr-enlast" id="exCrEnLast"></div>
-    <div class="cr cr-dob-th" id="exCrDobTh"></div>
-    <div class="cr cr-dob-en" id="exCrDobEn"></div>
-    <div class="cr cr-address" id="exCrAddress"></div>
-    <div class="cr cr-issue-th" id="exCrIssueTh"></div>
-    <div class="cr cr-issue-en" id="exCrIssueEn"></div>
-    <div class="cr cr-expiry-th" id="exCrExpiryTh"></div>
-    <div class="cr cr-expiry-en" id="exCrExpiryEn"></div>
-  </div>
-</div>
-<div class="expand-card-back">
-  <img src="" alt="Expanded Back" class="expand-card-image" id="expandedBackImg" draggable="false">
-
-  <!-- 🆕 ข้อความทับหลังบัตรตอนขยาย -->
-  <div class="card-render-back" id="expandedCardRenderBack">
-    <div class="crb crb-serial" id="exCrbSerial"></div>
-  </div>
-</div>
+          <img src="" alt="Expanded Front" class="expand-card-image" id="expandedFrontImg" draggable="false">
+          
+          <!-- 👇 ลายน้ำตอนขยายบัตร -->
+          <div class="watermark-container" id="watermarkExpanded">
+            <div class="watermark-holo" id="watermarkHoloExpanded"></div>
+            <img src="watermark.png" alt="Watermark Expanded" class="watermark-img">
+          </div>
+        </div>
+          <div class="expand-card-back">
+            <img src="" alt="Expanded Back" class="expand-card-image" id="expandedBackImg" draggable="false">
+          </div>
         </div>
       </div>
     </div>
@@ -2314,24 +2007,24 @@
     }
 
     function setupLoop() {
-  const real = Array.from(carouselTrack.querySelectorAll('.banner'));
-  const first = real[0], last = real[real.length - 1];
+      const real = Array.from(carouselTrack.querySelectorAll('.banner'));
+      const first = real[0], last = real[real.length - 1];
 
-  const cloneLast = last.cloneNode(true);
-  cloneLast.id = 'bannerCloneBefore';
-  const imgLast = cloneLast.querySelector('.banner-bg-img');
-  if (imgLast) imgLast.id = 'bannerImgCloneBefore';
-  cloneLast.removeAttribute('onclick');
+      const cloneLast = last.cloneNode(true);
+      cloneLast.id = 'bannerCloneBefore';
+      cloneLast.querySelector('.banner-bg-img').id = 'bannerImgCloneBefore';
+      cloneLast.querySelector('.banner-placeholder').id = 'bannerBgCloneBefore';
+      cloneLast.removeAttribute('onclick');
 
-  const cloneFirst = first.cloneNode(true);
-  cloneFirst.id = 'bannerCloneAfter';
-  const imgFirst = cloneFirst.querySelector('.banner-bg-img');
-  if (imgFirst) imgFirst.id = 'bannerImgCloneAfter';
-  cloneFirst.removeAttribute('onclick');
+      const cloneFirst = first.cloneNode(true);
+      cloneFirst.id = 'bannerCloneAfter';
+      cloneFirst.querySelector('.banner-bg-img').id = 'bannerImgCloneAfter';
+      cloneFirst.querySelector('.banner-placeholder').id = 'bannerBgCloneAfter';
+      cloneFirst.removeAttribute('onclick');
 
-  carouselTrack.insertBefore(cloneLast, first);
-  carouselTrack.appendChild(cloneFirst);
-}
+      carouselTrack.insertBefore(cloneLast, first);
+      carouselTrack.appendChild(cloneFirst);
+    }
 
     function slideCenter(el) {
       return el.offsetLeft + el.offsetWidth / 2 - carouselWrapper.clientWidth / 2;
@@ -2405,7 +2098,20 @@
       });
     }
 
-
+    function syncClones() {
+      const pairs = [
+        ['bannerImg2', 'bannerBg2', 'bannerImgCloneBefore', 'bannerBgCloneBefore'],
+        ['bannerImg1', 'bannerBg1', 'bannerImgCloneAfter',  'bannerBgCloneAfter']
+      ];
+      pairs.forEach(([srcImg, srcBg, cImg, cBg]) => {
+        const a = document.getElementById(srcImg), b = document.getElementById(srcBg);
+        const ci = document.getElementById(cImg), cb = document.getElementById(cBg);
+        if (!a || !ci) return;
+        ci.src = a.src;
+        ci.style.display = a.style.display;
+        cb.style.display = b.style.display;
+      });
+    }
 
     let pinCode = "";
     const correctPin = "12345678";
@@ -2415,9 +2121,6 @@
     let hasBackImage = false;
 
     window.onload = function() {
-      // 👇 เพิ่มบรรทัดนี้
-      checkFirstTime();
-
       // 👇 เพิ่ม 3 บรรทัดนี้ เพื่อลบลายน้ำด้านหลังบัตรทิ้งถาวร
       const backWatermark = document.getElementById('watermarkBack');
       if (backWatermark) backWatermark.remove();
@@ -2476,32 +2179,80 @@
       document.querySelector('.reset-btn').style.opacity = '1'; 
     }
 
+    function setSlotImage(type, url) {
+      let prefix, n;
+      
+      // ถ้าเป็น annBlue ให้กำหนดค่าพิเศษ
+      if (type === 'annBlue') {
+        prefix = 'ann';
+        n = 'Blue';
+      } else {
+        // ถ้าเป็นแบบเดิม (banner1, ann2) ให้ใช้วิธีเดิม
+        prefix = type.startsWith('banner') ? 'banner' : 'ann';
+        n = type.slice(-1);
+      }
+      
+      const img = document.getElementById(prefix + 'Img' + n);
+      const bg = document.getElementById(prefix + 'Bg' + n);
+      
+      if (!img || !bg) return;
+      
+      img.src = url;
+      img.style.display = 'block';
+      bg.style.display = 'none';
+    }
 
+    const SLOT_TYPES = ['banner1', 'banner2', 'ann1', 'ann2', 'ann3', 'ann4', 'ann5', 'ann6'];
 
-        function loadImagesFromStorage() {
-  const savedAvatar = localStorage.getItem('thaid_avatar');
-  if (savedAvatar) document.getElementById('avatarImg').style.backgroundImage = `url('${savedAvatar}')`;
+    function loadImagesFromStorage() {
+      const savedAvatar = localStorage.getItem('thaid_avatar');
+      const savedFront = localStorage.getItem('thaid_front');
+      const savedBack = localStorage.getItem('thaid_back');
 
-  // 👇 บัตรใช้ card-bg.png เป็นพื้นหลังตายตัว → ไม่ต้องโหลด savedFront/savedBack
-  const frontImg = document.getElementById('idFrontImg');
-  if (frontImg && !frontImg.src.includes('card-bg.webp')) {
-    frontImg.src = 'card-bg.webp';
-    frontImg.style.display = 'block';
-  }
+      if (savedAvatar) document.getElementById('avatarImg').style.backgroundImage = `url('${savedAvatar}')`;
 
-  // 👇 ปิด prompt ทั้ง 2
-  const fp = document.getElementById('frontUploadPrompt');
-  if (fp) fp.style.display = 'none';
-  const bp = document.getElementById('backUploadPrompt');
-  if (bp) bp.style.display = 'none';
-}
+      if (savedFront) {
+        const img = document.getElementById('idFrontImg');
+        img.src = savedFront;
+        img.style.display = 'block';
+        document.getElementById('frontUploadPrompt').style.display = 'none';
+        hasFrontImage = true;
+      }
+
+      if (savedBack) {
+        const img = document.getElementById('idBackImg');
+        img.src = savedBack;
+        img.style.display = 'block';
+        document.getElementById('backUploadPrompt').style.display = 'none';
+        hasBackImage = true;
+      }
+
+      SLOT_TYPES.forEach(type => {
+        const saved = localStorage.getItem('thaid_' + type);
+        if (saved) setSlotImage(type, saved);
+      });
+            const savedAnn6 = localStorage.getItem('thaid_ann6');
+      if (savedAnn6) { 
+        document.getElementById('annImg6').src = savedAnn6; 
+        document.getElementById('annImg6').style.display = 'block'; 
+        document.getElementById('annBg6').style.display = 'none'; 
+      }
+
+      syncClones();
+    }
 
     function handleCardClick(event) {
-  if (!isUnlocked) return;
-  event.stopPropagation();
-  // 👇 คลิกบัตร = พลิกเท่านั้น (ไม่เปิด file picker)
-  flipCard();
-}
+      if (!isUnlocked) return;
+      event.stopPropagation();
+
+      if (!isFlipped && !hasFrontImage) {
+        document.getElementById('uploadIdFront').click();
+      } else if (isFlipped && !hasBackImage) {
+        document.getElementById('uploadIdBack').click();
+      } else {
+        flipCard();
+      }
+    }
 
     function showPinModal(event) {
       if (event) event.stopPropagation();
@@ -2559,13 +2310,18 @@
     }
 
     function expandCard() {
-  if (!isUnlocked) return;
-  document.getElementById('expandedFrontImg').src = 'card-bg.webp';
-  document.getElementById('expandedBackImg').src = 'card-bg-back.JPG';   // 🆕 ใช้หลังบัตรจริง
-  document.getElementById('expandModal').style.display = 'flex';
-  document.getElementById('expandedCard').classList.remove('is-flipped');
-  expandZoomReset(false);
-}
+      if (!isUnlocked) return;
+      if (!hasFrontImage && !hasBackImage) {
+        alert("กรุณาอัปโหลดรูปบัตรก่อนขยายครับ");
+        return;
+      }
+      const frontSrc = document.getElementById('idFrontImg').src;
+      const backSrc = document.getElementById('idBackImg').src;
+      document.getElementById('expandedFrontImg').src = frontSrc || backSrc;
+      document.getElementById('expandedBackImg').src = backSrc || frontSrc;
+      document.getElementById('expandModal').style.display = 'flex';
+      document.getElementById('expandedCard').classList.remove('is-flipped');
+    }
 
     function closeExpandCard() {
       document.getElementById('expandModal').style.display = 'none';
@@ -2747,17 +2503,24 @@
             img.style.display = 'block';
             document.getElementById('backUploadPrompt').style.display = 'none';
             hasBackImage = true;
-          } 
+          } else if (SLOT_TYPES.includes(type)) {
+            setSlotImage(type, imageUrl);
+          }
 
           try { localStorage.setItem('thaid_' + type, imageUrl); } catch (err) { console.warn(err); }
-          
+          syncClones();
         };
         reader.readAsDataURL(file);
       }
       event.target.value = '';
     }
 
-    
+        function resetImages() {
+      if (confirm('คุณต้องการล้างรูปภาพทั้งหมดและเริ่มต้นใหม่หรือไม่?')) {
+        ['avatar', 'front', 'back', ...SLOT_TYPES].forEach(k => localStorage.removeItem('thaid_' + k));
+        location.reload();
+      }
+    } // 👈 ปิดฟังก์ชัน resetImages ตรงนี้
     // ==========================================
     // 🌟 ระบบเอียงลายน้ำตามมือถือ (Smooth Lerp + Gyroscope)
     // ==========================================
@@ -2951,265 +2714,6 @@
         document.getElementById('scanVideo').srcObject = null;
       }
     }
-        // ==========================================
-    // 🌟 ระบบจัดการข้อมูลผู้ใช้ (Setup/Edit)
-    // ==========================================
-    const DEFAULT_USER_DATA = {
-  prefixTh: "นาย",
-  firstNameTh: "สมชาย",
-  lastNameTh: "ใจดี",
-  firstNameEn: "Somchai",
-  lastNameEn: "Jaidee",
-  idNumber: "1-2345-67890-12-3",
-  address: "123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร",
-  dob: "1 ม.ค. 2530",
-  issueDate: "1 ม.ค. 2567",
-  expiryDate: "1 ม.ค. 2574",
-  cardSerial: "JC4-1982271-67",   // 🆕
-  nameTh: "นาย สมชาย ใจดี",
-  nameEn: "Mr. Somchai Jaidee"
-};
-    // ==========================================
-// 🌟 Helper: แปลงวันที่ไทย พ.ศ. → อังกฤษ ค.ศ.
-// ==========================================
-const TH_MONTHS = {
-  "ม.ค.": { th: "ม.ค.", en: "Jan", full: "January", num: 1 },
-  "ก.พ.": { th: "ก.พ.", en: "Feb", full: "February", num: 2 },
-  "มี.ค.": { th: "มี.ค.", en: "Mar", full: "March", num: 3 },
-  "เม.ย.": { th: "เม.ย.", en: "Apr", full: "April", num: 4 },
-  "พ.ค.": { th: "พ.ค.", en: "May", full: "May", num: 5 },
-  "มิ.ย.": { th: "มิ.ย.", en: "Jun", full: "June", num: 6 },
-  "ก.ค.": { th: "ก.ค.", en: "Jul", full: "July", num: 7 },
-  "ส.ค.": { th: "ส.ค.", en: "Aug", full: "August", num: 8 },
-  "ก.ย.": { th: "ก.ย.", en: "Sep", full: "September", num: 9 },
-  "ต.ค.": { th: "ต.ค.", en: "Oct", full: "October", num: 10 },
-  "พ.ย.": { th: "พ.ย.", en: "Nov", full: "November", num: 11 },
-  "ธ.ค.": { th: "ธ.ค.", en: "Dec", full: "December", num: 12 }
-};
-
-/**
- * รับ string เช่น "1 ม.ค. 2530"
- * คืน { day, monthTh, monthEn, monthFull, yearTh, yearEn }
- */
-function parseThaiDate(str) {
-  if (!str) return null;
-  const parts = str.trim().split(/\s+/);
-  if (parts.length < 3) return null;
-  const day = parseInt(parts[0], 10);
-  const monthKey = parts[1];
-  const yearTh = parseInt(parts[2], 10);
-  const m = TH_MONTHS[monthKey];
-  if (!m || isNaN(day) || isNaN(yearTh)) return null;
-  return {
-    day: day,
-    monthTh: m.th,
-    monthEn: m.en,
-    monthFull: m.full,
-    yearTh: yearTh,
-    yearEn: yearTh - 543
-  };
-}
-
-// คืน "9 May 2006" (ใช้ในบัตร)
-function formatDateEn(str) {
-  const d = parseThaiDate(str);
-  if (!d) return str;
-  return `${d.day} ${d.monthFull} ${d.yearEn}`;
-}
-
-// คืน "9 พ.ค. 2549" (ใช้ในบัตร)
-function formatDateTh(str) {
-  const d = parseThaiDate(str);
-  if (!d) return str;
-  return `${d.day} ${d.monthTh} ${d.yearTh}`;
-}
-
-    let isEditMode = false;
-
-    function loadUserData() {
-      try {
-        const raw = localStorage.getItem('thaid_user_data');
-        if (raw) return { ...DEFAULT_USER_DATA, ...JSON.parse(raw) };
-      } catch (e) { console.warn(e); }
-      return { ...DEFAULT_USER_DATA };
-    }
-
-    function saveUserData(data) {
-      try {
-        localStorage.setItem('thaid_user_data', JSON.stringify(data));
-      } catch (e) { console.warn(e); }
-      applyUserData(data);
-    }
-    function renderCardBackOverlay(data) {
-  if (!data) data = loadUserData();
-  ['crbSerial', 'exCrbSerial'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = data.cardSerial || '';
-  });
-}
-    function renderCardOverlay(data) {
-  if (!data) data = loadUserData();
-
-  const setText = (ids, val) => {
-    ids.forEach(id => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val || '';
-    });
-  };
-
-  setText(['crIdNum', 'exCrIdNum'], data.idNumber || '');
-  const thFull = [data.prefixTh, data.firstNameTh, data.lastNameTh].filter(Boolean).join(' ');
-  setText(['crThName', 'exCrThName'], thFull);
-    // ชื่ออังกฤษ — เติมคำนำหน้า Mr./Miss ตามคำนำหน้าไทย
-  const enPrefix = data.prefixTh === 'นาย' ? 'Mr.'
-                 : data.prefixTh === 'นางสาว' ? 'Miss'
-                 : data.prefixTh === 'นาง' ? 'Mrs.'
-                 : data.prefixTh === 'ด.ช.' ? 'Master'
-                 : data.prefixTh === 'ด.ญ.' ? 'Miss'
-                 : '';
-  const enFirst = enPrefix ? `${enPrefix} ${data.firstNameEn || ''}`.trim() : (data.firstNameEn || '');
-  setText(['crEnFirst', 'exCrEnFirst'], enFirst);
-  
-  setText(['crEnLast', 'exCrEnLast'], data.lastNameEn || '');
-  setText(['crDobTh', 'exCrDobTh'], formatDateTh(data.dob));
-  setText(['crDobEn', 'exCrDobEn'], formatDateEn(data.dob));
-  setText(['crAddress', 'exCrAddress'], data.address || '');
-  setText(['crIssueTh', 'exCrIssueTh'], formatDateTh(data.issueDate));
-  setText(['crIssueEn', 'exCrIssueEn'], formatDateEn(data.issueDate));
-  setText(['crExpiryTh', 'exCrExpiryTh'], formatDateTh(data.expiryDate));
-  setText(['crExpiryEn', 'exCrExpiryEn'], formatDateEn(data.expiryDate));
-}
-
-    function applyUserData(data) {
-  // สร้างชื่อเต็มจาก parts (ถ้ามี) หรือ fallback
-  const fullNameTh = data.firstNameTh
-    ? `${data.prefixTh || ''} ${data.firstNameTh} ${data.lastNameTh || ''}`.trim()
-    : (data.nameTh || DEFAULT_USER_DATA.nameTh);
-
-  const fullNameNoPrefix = data.firstNameTh
-    ? `${data.firstNameTh} ${data.lastNameTh || ''}`.trim()
-    : fullNameTh.replace(/^(นาย|นางสาว|นาง|ด.ช.|ด.ญ\.?)\s*/, '');
-
-  const fullNameEn = data.firstNameEn
-    ? `${data.firstNameEn} ${data.lastNameEn || ''}`.trim()
-    : (data.nameEn || DEFAULT_USER_DATA.nameEn);
-
-  // 1. Header หน้าหลัก: "คุณ {ชื่อ} {สกุล}" (ไม่มีคำนำหน้า)
-  const headerName = document.querySelector('.user-text h1');
-  if (headerName) headerName.textContent = 'คุณ ' + fullNameNoPrefix;
-
-  // 2. หน้าข้อมูลบัตร (id-info)
-  const infoName = document.querySelector('.id-info-name');
-  const infoNameEn = document.querySelector('.id-info-name-en');
-  const infoNumber = document.querySelector('.id-info-number');
-  const infoRows = document.querySelectorAll('.id-info-row-value');
-
-  if (infoName) infoName.textContent = fullNameTh;
-  if (infoNameEn) infoNameEn.textContent = data.firstNameEn ? fullNameEn : (data.nameEn || DEFAULT_USER_DATA.nameEn);
-  if (infoNumber) infoNumber.textContent = data.idNumber || DEFAULT_USER_DATA.idNumber;
-
-  if (infoRows.length >= 3) {
-    infoRows[0].textContent = data.address || DEFAULT_USER_DATA.address;
-    infoRows[1].textContent = data.dob || DEFAULT_USER_DATA.dob;
-    infoRows[2].textContent = data.issueDate || DEFAULT_USER_DATA.issueDate;
-    if (infoRows[3]) infoRows[3].textContent = data.expiryDate || DEFAULT_USER_DATA.expiryDate;
-  }
-
-  // 3. 🆕 เรียก render บัตร (จะเขียนในเฟส 3)
-  if (typeof renderCardOverlay === 'function') renderCardOverlay(data);
-if (typeof renderCardBackOverlay === 'function') renderCardBackOverlay(data);   // 🆕
-}
-
-function fillSetupForm(data) {
-  document.getElementById('inputPrefixTh').value = data.prefixTh || 'นาย';
-  document.getElementById('inputFirstNameTh').value = data.firstNameTh || '';
-  document.getElementById('inputLastNameTh').value = data.lastNameTh || '';
-  document.getElementById('inputFirstNameEn').value = data.firstNameEn || '';
-  document.getElementById('inputLastNameEn').value = data.lastNameEn || '';
-  document.getElementById('inputIdNumber').value = data.idNumber || '';
-  document.getElementById('inputAddress').value = data.address || '';
-  document.getElementById('inputDob').value = data.dob || '';
-  document.getElementById('inputIssueDate').value = data.issueDate || '';
-  document.getElementById('inputExpiryDate').value = data.expiryDate || '';
-  document.getElementById('inputCardSerial').value = data.cardSerial || '';
-}
-
-function submitSetupForm() {
-  const prefixTh = document.getElementById('inputPrefixTh').value;
-  const firstNameTh = document.getElementById('inputFirstNameTh').value.trim();
-  const lastNameTh = document.getElementById('inputLastNameTh').value.trim();
-  const firstNameEn = document.getElementById('inputFirstNameEn').value.trim();
-  const lastNameEn = document.getElementById('inputLastNameEn').value.trim();
-  const idNumber = document.getElementById('inputIdNumber').value.trim();
-  const address = document.getElementById('inputAddress').value.trim();
-  const dob = document.getElementById('inputDob').value.trim();
-  const issueDate = document.getElementById('inputIssueDate').value.trim();
-  const expiryDate = document.getElementById('inputExpiryDate').value.trim();
-  const cardSerial = document.getElementById('inputCardSerial').value.trim();   // 🆕
-
-  if (!firstNameTh || !lastNameTh || !firstNameEn || !lastNameEn || !idNumber || !address || !dob || !issueDate || !expiryDate || !cardSerial) {
-    alert('กรุณากรอกข้อมูลให้ครบทุกช่อง');
-    return;
-  }
-
-  const nameTh = `${prefixTh} ${firstNameTh} ${lastNameTh}`.trim();
-  const nameEn = `${firstNameEn} ${lastNameEn}`.trim();
-
-  saveUserData({
-    prefixTh, firstNameTh, lastNameTh,
-    firstNameEn, lastNameEn,
-    idNumber, address, dob, issueDate, expiryDate,
-    cardSerial,   // 🆕
-    nameTh, nameEn
-  });
-  closeSetupPage();
-}
-
-    function fillSetupForm(data) {
-  document.getElementById('inputPrefixTh').value = data.prefixTh || 'นาย';
-  document.getElementById('inputFirstNameTh').value = data.firstNameTh || '';
-  document.getElementById('inputLastNameTh').value = data.lastNameTh || '';
-  document.getElementById('inputFirstNameEn').value = data.firstNameEn || '';
-  document.getElementById('inputLastNameEn').value = data.lastNameEn || '';
-  document.getElementById('inputIdNumber').value = data.idNumber || '';
-  document.getElementById('inputAddress').value = data.address || '';
-  document.getElementById('inputDob').value = data.dob || '';
-  document.getElementById('inputIssueDate').value = data.issueDate || '';
-  document.getElementById('inputExpiryDate').value = data.expiryDate || '';
-  document.getElementById('inputCardSerial').value = data.cardSerial || '';   // 🆕
-}
-
-    function closeSetupPage() {
-      document.getElementById('page-setup').classList.remove('active');
-    }
-
-    function closeEditPage() {
-      if (isEditMode) {
-        closeSetupPage();
-        isEditMode = false;
-      }
-    }
-
-    function checkFirstTime() {
-      const raw = localStorage.getItem('thaid_user_data');
-      if (!raw) {
-        // ครั้งแรก → แสดงหน้า Setup
-        isEditMode = false;
-        fillSetupForm(DEFAULT_USER_DATA);
-        document.getElementById('setupTitle').textContent = 'กรอกข้อมูลบัตรประชาชน';
-        document.getElementById('setupBackBtn').style.display = 'none';
-        document.getElementById('btnCancelSetup').style.display = 'none';
-        document.getElementById('btnSaveSetup').textContent = 'บันทึก & เข้าใช้งาน';
-        document.getElementById('page-setup').classList.add('active');
-      } else {
-        applyUserData(loadUserData());
-      }
-    }
-
-    // เรียก checkFirstTime() ตอนโหลดหน้า
-    window.addEventListener('load', () => {
-      checkFirstTime();
-    });
   </script>
 </body>
 </html>
