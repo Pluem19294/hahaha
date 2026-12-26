@@ -1347,28 +1347,42 @@
 .card-render .cr {
   position: absolute;
   color: #111;
-  font-family: 'Sarabun', 'LINE Seed Sans TH', sans-serif;   /* 👈 ใช้ Sarabun เฉพาะที่นี่ */
+  font-family: 'Sarabun', 'TH Sarabun New', 'LINE Seed Sans TH', sans-serif;
   font-weight: 700;
-  line-height: 1.1;
+  line-height: 1;
   white-space: nowrap;
   font-size: calc(var(--fs) * 1cqw);
+  transform-origin: left top;
+  transform: scaleX(0.88) scaleY(1.06);
+  letter-spacing: -0.2px;
 }
 
+/* ฟอนต์อังกฤษบัตรจริง (Serif แคบ) */
+.card-render .cr.cr-enfirst,
+.card-render .cr.cr-enlast,
+.card-render .cr.cr-dob-en,
+.card-render .cr.cr-issue-en,
+.card-render .cr.cr-expiry-en {
+  font-family: 'Times New Roman', 'Cordia New', 'Angsana New', serif;
+  transform-origin: left top;
+  transform: scaleX(0.95) scaleY(1.0);
+  letter-spacing: 0;
+}
 
 /* =========================================
-   🌟 บัตร Render — ขยับตามลูกศร (รอบ 3)
+   🌟 ตำแหน่ง/ขนาด วัดจาก card-bg.webp โดยตรง
    ========================================= */
-.card-render .cr.cr-idnum     { --fs: 3.4; left: 42.0%; top: 12.8%; color: #111; font-weight: 700; }
-.card-render .cr.cr-thname    { --fs: 4.2; left: 31.0%; top: 20.5%; color: #111; font-weight: 700; }
-.card-render .cr.cr-enfirst   { --fs: 3.5; left: 43.0%; top: 28.5%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.card-render .cr.cr-enlast    { --fs: 3.5; left: 43.0%; top: 32.5%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.card-render .cr.cr-dob-th    { --fs: 3.5; left: 47.5%; top: 38.5%; color: #111; font-weight: 700; }
-.card-render .cr.cr-dob-en    { --fs: 3.3; left: 47.5%; top: 43.5%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.card-render .cr.cr-address   { --fs: 3.0; left: 20.0%; top: 48.5%; color: #111; white-space: normal; width: 58%; line-height: 1.35; font-weight: 700; }
-.card-render .cr.cr-issue-th  { --fs: 2.4; left: 12.0%; top: 78.5%; color: #111; font-weight: 700; }
-.card-render .cr.cr-issue-en  { --fs: 2.2; left: 12.0%; top: 87.0%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.card-render .cr.cr-expiry-th { --fs: 2.4; left: 55.5%; top: 78.5%; color: #111; font-weight: 700; }
-.card-render .cr.cr-expiry-en { --fs: 2.2; left: 55.5%; top: 87.0%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
+.card-render .cr.cr-idnum     { --fs: 3.4; left: 42.5%; top: 13.3%; color: #111; }
+.card-render .cr.cr-thname    { --fs: 4.0; left: 31.8%; top: 24.8%; color: #111; }
+.card-render .cr.cr-enfirst   { --fs: 3.3; left: 42.2%; top: 35.6%; color: #1e2a78; }
+.card-render .cr.cr-enlast    { --fs: 3.3; left: 42.2%; top: 41.2%; color: #1e2a78; }
+.card-render .cr.cr-dob-th    { --fs: 3.4; left: 44.2%; top: 48.4%; color: #111; }
+.card-render .cr.cr-dob-en    { --fs: 3.2; left: 47.8%; top: 56.0%; color: #1e2a78; }
+.card-render .cr.cr-address   { --fs: 3.2; left: 18.0%; top: 62.2%; color: #111; white-space: normal; width: 55%; line-height: 1.25; }
+.card-render .cr.cr-issue-th  { --fs: 2.6; left: 12.0%; top: 78.0%; color: #111; }
+.card-render .cr.cr-issue-en  { --fs: 2.2; left: 12.0%; top: 86.8%; color: #1e2a78; }
+.card-render .cr.cr-expiry-th { --fs: 2.6; left: 55.5%; top: 78.0%; color: #111; }
+.card-render .cr.cr-expiry-en { --fs: 2.2; left: 55.5%; top: 86.8%; color: #1e2a78; }
 /* =========================================
    🌟 บัตรหลัง Render (ข้อความทับหลังบัตร)
    ========================================= */
