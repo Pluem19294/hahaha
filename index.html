@@ -1353,22 +1353,11 @@
   white-space: nowrap;
   font-size: calc(var(--fs) * 1cqw);
 }
-/* 👇 ซ่อนข้อความทั้งหมดเมื่อพลิกไปหลังบัตร */
-.card-inner.is-flipped .card-render {
-  opacity: 0 !important;
-  visibility: hidden !important;
-  transition: opacity 0.2s ease;
-}
 
-/* 👇 ปิดการมองเห็นด้านหลัง (กัน mirror) */
-.card-render {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
 
 
 /* =========================================
-   🌟 บัตร Render — วัดพิกเซลจากภาพจริง 1056×668
+   🌟 บัตร Render — พิกัดใหม่ (ชุดเดียว)
    ========================================= */
 .cr-idnum     { --fs: 3.6; left: 42.0%; top: 11.5%; color: #111; font-weight: 700; }
 .cr-thname    { --fs: 3.8; left: 30.5%; top: 19.3%; color: #111; font-weight: 700; }
