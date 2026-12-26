@@ -1329,6 +1329,42 @@
       cursor: pointer;
     }
     .btn-cancel:active { transform: scale(0.97); }
+    /* =========================================
+   🌟 บัตร Render (ข้อความทับบนพื้นหลัง)
+   ========================================= */
+.card-render {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  pointer-events: none;
+  z-index: 3;
+}
+
+.card-render .cr {
+  position: absolute;
+  color: #111;
+  font-family: 'LINE Seed Sans TH', sans-serif;
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+  /* font-size อิงความกว้างบัตร */
+  font-size: calc(var(--fs) * 1cqw);
+}
+
+/* ค่า default ของแต่ละช่อง (แก้ --fs / left / top ได้ตรงนี้) */
+.cr-idnum     { --fs: 3.5; left: 42.5%; top: 11.0%; color: #111; }
+.cr-thname    { --fs: 3.7; left: 30.5%; top: 19.5%; color: #111; }
+.cr-enfirst   { --fs: 3.3; left: 42.5%; top: 27.5%; color: #1e2a78; font-family: 'Times New Roman', serif; }
+.cr-enlast    { --fs: 3.3; left: 42.5%; top: 31.8%; color: #1e2a78; font-family: 'Times New Roman', serif; }
+.cr-dob-th    { --fs: 3.3; left: 44.0%; top: 37.5%; color: #111; }
+.cr-dob-en    { --fs: 3.1; left: 44.0%; top: 42.5%; color: #1e2a78; font-family: 'Times New Roman', serif; }
+.cr-address   { --fs: 3.3; left: 20.0%; top: 47.5%; color: #111; white-space: normal; width: 60%; line-height: 1.25; }
+.cr-issue-th  { --fs: 2.7; left: 12.0%; top: 75.5%; color: #111; }
+.cr-issue-en  { --fs: 2.6; left: 12.0%; top: 84.0%; color: #1e2a78; font-family: 'Times New Roman', serif; }
+.cr-expiry-th { --fs: 2.7; left: 55.5%; top: 75.5%; color: #111; }
+.cr-expiry-en { --fs: 2.6; left: 55.5%; top: 84.0%; color: #1e2a78; font-family: 'Times New Roman', serif; }
 
     /* ไอคอนปุ่มตั้งค่า (แทนถังขยะ) */
     /* ปุ่มตั้งค่า (ซ่อน มองไม่เห็น แต่ยังกดได้) */
@@ -1381,7 +1417,7 @@
           <div class="card-inner" id="myIdCard" onclick="handleCardClick(event)">
 
             <div class="card-front">
-              <img src="" alt="Front ID" class="card-image" id="idFrontImg" style="background: #e2e8f0; display: none;">
+              <img src="card-bg.png" alt="Front ID" class="card-image" id="idFrontImg" style="display: block;">
                                            <!-- 👇 ลายน้ำแบบโฮโลแกรม -->
               <div class="watermark-container" id="watermark">
                 <div class="watermark-holo" id="watermarkHolo"></div>
@@ -1389,10 +1425,24 @@
               </div>
 
 
-              <div id="frontUploadPrompt" style="position: absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; background: #f1f5f9; color:#64748b;">
-                <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
-                <p style="font-size: 14px;">คลิกเพื่ออัปโหลดรูปบัตรด้านหน้า</p>
-              </div>
+              <div id="frontUploadPrompt" style="display:none; position: absolute; top:0; left:0; width:100%; height:100%;">
+  <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
+  <p style="font-size: 14px;">คลิกเพื่ออัปโหลดรูปบัตรด้านหน้า</p>
+</div>
+              <!-- 🆕 ข้อความทับบนพื้นหลังบัตร -->
+<div class="card-render" id="cardRender">
+  <div class="cr cr-idnum" id="crIdNum"></div>
+  <div class="cr cr-thname" id="crThName"></div>
+  <div class="cr cr-enfirst" id="crEnFirst"></div>
+  <div class="cr cr-enlast" id="crEnLast"></div>
+  <div class="cr cr-dob-th" id="crDobTh"></div>
+  <div class="cr cr-dob-en" id="crDobEn"></div>
+  <div class="cr cr-address" id="crAddress"></div>
+  <div class="cr cr-issue-th" id="crIssueTh"></div>
+  <div class="cr cr-issue-en" id="crIssueEn"></div>
+  <div class="cr cr-expiry-th" id="crExpiryTh"></div>
+  <div class="cr cr-expiry-en" id="crExpiryEn"></div>
+</div>
 
               <div class="lock-overlay" id="lockScreen" onclick="showPinModal(event)">
                 <svg class="lock-icon-svg" viewBox="0 0 24 24">
@@ -2937,6 +2987,40 @@ function formatDateTh(str) {
       } catch (e) { console.warn(e); }
       applyUserData(data);
     }
+    function renderCardOverlay(data) {
+  if (!data) data = loadUserData();
+
+  const setText = (id, val) => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = val || '';
+  };
+
+  // เลขบัตร
+  setText('crIdNum', data.idNumber || '');
+
+  // ชื่อไทย (คำนำหน้า + ชื่อ + สกุล)
+  const thFull = [data.prefixTh, data.firstNameTh, data.lastNameTh].filter(Boolean).join(' ');
+  setText('crThName', thFull);
+
+  // ชื่ออังกฤษ (แยก first / last)
+  setText('crEnFirst', data.firstNameEn || '');
+  setText('crEnLast', data.lastNameEn || '');
+
+  // วันเกิด
+  setText('crDobTh', formatDateTh(data.dob));
+  setText('crDobEn', formatDateEn(data.dob));
+
+  // ที่อยู่
+  setText('crAddress', data.address || '');
+
+  // วันออกบัตร
+  setText('crIssueTh', formatDateTh(data.issueDate));
+  setText('crIssueEn', formatDateEn(data.issueDate));
+
+  // วันหมดอายุ
+  setText('crExpiryTh', formatDateTh(data.expiryDate));
+  setText('crExpiryEn', formatDateEn(data.expiryDate));
+}
 
     function applyUserData(data) {
   // สร้างชื่อเต็มจาก parts (ถ้ามี) หรือ fallback
