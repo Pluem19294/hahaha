@@ -1349,7 +1349,6 @@
   font-weight: 700;
   line-height: 1.1;
   white-space: nowrap;
-  /* font-size อิงความกว้างบัตร */
   font-size: calc(var(--fs) * 1cqw);
 }
 /* 👇 ซ่อนข้อความทั้งหมดเมื่อพลิกไปหลังบัตร */
@@ -1365,18 +1364,20 @@
   -webkit-backface-visibility: hidden;
 }
 
-/* ค่า default ของแต่ละช่อง (แก้ --fs / left / top ได้ตรงนี้) */
-.cr-idnum     { --fs: 3.5; left: 42.5%; top: 11.0%; color: #111; }
-.cr-thname    { --fs: 3.7; left: 30.5%; top: 19.5%; color: #111; }
-.cr-enfirst   { --fs: 3.3; left: 42.5%; top: 27.5%; color: #1e2a78; font-family: 'Times New Roman', serif; }
-.cr-enlast    { --fs: 3.3; left: 42.5%; top: 31.8%; color: #1e2a78; font-family: 'Times New Roman', serif; }
-.cr-dob-th    { --fs: 3.3; left: 44.0%; top: 37.5%; color: #111; }
-.cr-dob-en    { --fs: 3.1; left: 44.0%; top: 42.5%; color: #1e2a78; font-family: 'Times New Roman', serif; }
-.cr-address   { --fs: 3.3; left: 20.0%; top: 47.5%; color: #111; white-space: normal; width: 60%; line-height: 1.25; }
-.cr-issue-th  { --fs: 2.7; left: 12.0%; top: 75.5%; color: #111; }
-.cr-issue-en  { --fs: 2.6; left: 12.0%; top: 84.0%; color: #1e2a78; font-family: 'Times New Roman', serif; }
-.cr-expiry-th { --fs: 2.7; left: 55.5%; top: 75.5%; color: #111; }
-.cr-expiry-en { --fs: 2.6; left: 55.5%; top: 84.0%; color: #1e2a78; font-family: 'Times New Roman', serif; }
+/* =========================================
+   🌟 บัตร Render — พิกัดใหม่ (ตรงกับของจริง)
+   ========================================= */
+.cr-idnum     { --fs: 3.9; left: 42.0%; top: 11.2%; color: #111; font-weight: 700; }
+.cr-thname    { --fs: 3.9; left: 30.5%; top: 19.6%; color: #111; font-weight: 700; }
+.cr-enfirst   { --fs: 3.4; left: 42.0%; top: 27.6%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
+.cr-enlast    { --fs: 3.4; left: 42.0%; top: 31.8%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
+.cr-dob-th    { --fs: 3.6; left: 44.5%; top: 37.6%; color: #111; font-weight: 700; }
+.cr-dob-en    { --fs: 3.4; left: 44.5%; top: 42.8%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
+.cr-address   { --fs: 3.4; left: 20.5%; top: 47.8%; color: #111; white-space: normal; width: 60%; line-height: 1.25; font-weight: 700; }
+.cr-issue-th  { --fs: 3.0; left: 12.0%; top: 75.8%; color: #111; font-weight: 700; }
+.cr-issue-en  { --fs: 2.8; left: 12.0%; top: 84.2%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
+.cr-expiry-th { --fs: 3.0; left: 55.5%; top: 75.8%; color: #111; font-weight: 700; }
+.cr-expiry-en { --fs: 2.8; left: 55.5%; top: 84.2%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
 /* =========================================
    🌟 บัตรหลัง Render (ข้อความทับหลังบัตร)
    ========================================= */
@@ -3056,7 +3057,16 @@ function formatDateTh(str) {
   setText(['crIdNum', 'exCrIdNum'], data.idNumber || '');
   const thFull = [data.prefixTh, data.firstNameTh, data.lastNameTh].filter(Boolean).join(' ');
   setText(['crThName', 'exCrThName'], thFull);
-  setText(['crEnFirst', 'exCrEnFirst'], data.firstNameEn || '');
+    // ชื่ออังกฤษ — เติมคำนำหน้า Mr./Miss ตามคำนำหน้าไทย
+  const enPrefix = data.prefixTh === 'นาย' ? 'Mr.'
+                 : data.prefixTh === 'นางสาว' ? 'Miss'
+                 : data.prefixTh === 'นาง' ? 'Mrs.'
+                 : data.prefixTh === 'ด.ช.' ? 'Master'
+                 : data.prefixTh === 'ด.ญ.' ? 'Miss'
+                 : '';
+  const enFirst = enPrefix ? `${enPrefix} ${data.firstNameEn || ''}`.trim() : (data.firstNameEn || '');
+  setText(['crEnFirst', 'exCrEnFirst'], enFirst);
+  
   setText(['crEnLast', 'exCrEnLast'], data.lastNameEn || '');
   setText(['crDobTh', 'exCrDobTh'], formatDateTh(data.dob));
   setText(['crDobEn', 'exCrDobEn'], formatDateEn(data.dob));
