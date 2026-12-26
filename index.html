@@ -1377,6 +1377,39 @@
 .cr-issue-en  { --fs: 2.6; left: 12.0%; top: 84.0%; color: #1e2a78; font-family: 'Times New Roman', serif; }
 .cr-expiry-th { --fs: 2.7; left: 55.5%; top: 75.5%; color: #111; }
 .cr-expiry-en { --fs: 2.6; left: 55.5%; top: 84.0%; color: #1e2a78; font-family: 'Times New Roman', serif; }
+/* =========================================
+   🌟 บัตรหลัง Render (ข้อความทับหลังบัตร)
+   ========================================= */
+.card-render-back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  pointer-events: none;
+  z-index: 3;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.card-render-back .crb {
+  position: absolute;
+  color: #555;
+  font-family: 'LINE Seed Sans TH', sans-serif;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  font-size: calc(var(--fs) * 1cqw);
+  letter-spacing: 0.5px;
+}
+
+/* เลขรหัสหลังบัตร (JC4-1982271-67) */
+.crb-serial {
+  --fs: 3.2;
+  left: 35.0%;
+  top: 64.0%;
+  color: #555;
+}
 
     /* ไอคอนปุ่มตั้งค่า (แทนถังขยะ) */
     /* ปุ่มตั้งค่า (ซ่อน มองไม่เห็น แต่ยังกดได้) */
@@ -1465,11 +1498,12 @@
             </div>
 
             <div class="card-back">
-              <img src="" alt="Back ID" class="card-image" id="idBackImg" style="background: #e2e8f0; display: none;">
+  <img src="card-bg-back.JPG" alt="Back ID" class="card-image" id="idBackImg" style="display: block;">
 
-              <div id="backUploadPrompt" style="display:none; position: absolute; top:0; left:0; width:100%; height:100%;">
-  <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
-  <p style="font-size: 14px;">คลิกเพื่ออัปโหลดรูปบัตรด้านหลัง</p>
+  <!-- 🆕 ข้อความทับบนหลังบัตร -->
+  <div class="card-render-back" id="cardRenderBack">
+    <div class="crb crb-serial" id="crbSerial"></div>
+  </div>
 </div>
               </div>
 
@@ -2067,6 +2101,11 @@
       <label>วันหมดอายุ (พ.ศ.) <span class="required">*</span></label>
       <input type="text" class="form-input" id="inputExpiryDate" placeholder="เช่น 1 ม.ค. 2574" value="1 ม.ค. 2574">
     </div>
+    <!-- 🆕 เลขรหัสหลังบัตร (Card Serial) -->
+<div class="form-group">
+  <label>เลขรหัสหลังบัตร <span class="required">*</span></label>
+  <input type="text" class="form-input" id="inputCardSerial" placeholder="เช่น JC4-1982271-67" value="JC4-1982271-67">
+</div>
   </div>
 
   <div class="setup-btn-bar">
@@ -2151,17 +2190,36 @@
       <div class="expand-zoom-layer" id="expandZoomLayer">
         <div class="expand-card-inner" id="expandedCard">
           <div class="expand-card-front">
-          <img src="" alt="Expanded Front" class="expand-card-image" id="expandedFrontImg" draggable="false">
-          
-          <!-- 👇 ลายน้ำตอนขยายบัตร -->
-          <div class="watermark-container" id="watermarkExpanded">
-            <div class="watermark-holo" id="watermarkHoloExpanded"></div>
-            <img src="watermark.png" alt="Watermark Expanded" class="watermark-img">
-          </div>
-        </div>
-          <div class="expand-card-back">
-            <img src="" alt="Expanded Back" class="expand-card-image" id="expandedBackImg" draggable="false">
-          </div>
+  <img src="" alt="Expanded Front" class="expand-card-image" id="expandedFrontImg" draggable="false">
+
+  <div class="watermark-container" id="watermarkExpanded">
+    <div class="watermark-holo" id="watermarkHoloExpanded"></div>
+    <img src="watermark.png" alt="Watermark Expanded" class="watermark-img">
+  </div>
+
+  <!-- 🆕 ข้อความทับตอนขยาย -->
+  <div class="card-render" id="expandedCardRender">
+    <div class="cr cr-idnum" id="exCrIdNum"></div>
+    <div class="cr cr-thname" id="exCrThName"></div>
+    <div class="cr cr-enfirst" id="exCrEnFirst"></div>
+    <div class="cr cr-enlast" id="exCrEnLast"></div>
+    <div class="cr cr-dob-th" id="exCrDobTh"></div>
+    <div class="cr cr-dob-en" id="exCrDobEn"></div>
+    <div class="cr cr-address" id="exCrAddress"></div>
+    <div class="cr cr-issue-th" id="exCrIssueTh"></div>
+    <div class="cr cr-issue-en" id="exCrIssueEn"></div>
+    <div class="cr cr-expiry-th" id="exCrExpiryTh"></div>
+    <div class="cr cr-expiry-en" id="exCrExpiryEn"></div>
+  </div>
+</div>
+<div class="expand-card-back">
+  <img src="" alt="Expanded Back" class="expand-card-image" id="expandedBackImg" draggable="false">
+
+  <!-- 🆕 ข้อความทับหลังบัตรตอนขยาย -->
+  <div class="card-render-back" id="expandedCardRenderBack">
+    <div class="crb crb-serial" id="exCrbSerial"></div>
+  </div>
+</div>
         </div>
       </div>
     </div>
@@ -2501,16 +2559,11 @@
 
     function expandCard() {
   if (!isUnlocked) return;
-  const frontSrc = document.getElementById('idFrontImg').src || 'card-bg.webp';
-  const backSrc = document.getElementById('idBackImg').src;
-  document.getElementById('expandedFrontImg').src = frontSrc;
-  if (backSrc && !backSrc.includes(window.location.host)) {
-    document.getElementById('expandedBackImg').src = backSrc;
-  } else {
-    document.getElementById('expandedBackImg').src = 'card-bg.webp';
-  }
+  document.getElementById('expandedFrontImg').src = 'card-bg.webp';
+  document.getElementById('expandedBackImg').src = 'card-bg-back.JPG';   // 🆕 ใช้หลังบัตรจริง
   document.getElementById('expandModal').style.display = 'flex';
   document.getElementById('expandedCard').classList.remove('is-flipped');
+  expandZoomReset(false);
 }
 
     function closeExpandCard() {
@@ -2901,17 +2954,17 @@
     // 🌟 ระบบจัดการข้อมูลผู้ใช้ (Setup/Edit)
     // ==========================================
     const DEFAULT_USER_DATA = {
-  prefixTh: "นาย",           // 👈 ใหม่: คำนำหน้า
-  firstNameTh: "สมชาย",      // 👈 ใหม่: ชื่อไทย
-  lastNameTh: "ใจดี",        // 👈 ใหม่: สกุลไทย
-  firstNameEn: "Somchai",    // 👈 ใหม่: ชื่ออังกฤษ
-  lastNameEn: "Jaidee",      // 👈 ใหม่: สกุลอังกฤษ
+  prefixTh: "นาย",
+  firstNameTh: "สมชาย",
+  lastNameTh: "ใจดี",
+  firstNameEn: "Somchai",
+  lastNameEn: "Jaidee",
   idNumber: "1-2345-67890-12-3",
   address: "123/45 หมู่ 6 ต.บางรัก อ.เมือง จ.กรุงเทพมหานคร",
   dob: "1 ม.ค. 2530",
   issueDate: "1 ม.ค. 2567",
   expiryDate: "1 ม.ค. 2574",
-  // field เดิม (backward compat)
+  cardSerial: "JC4-1982271-67",   // 🆕
   nameTh: "นาย สมชาย ใจดี",
   nameEn: "Mr. Somchai Jaidee"
 };
@@ -2986,39 +3039,35 @@ function formatDateTh(str) {
       } catch (e) { console.warn(e); }
       applyUserData(data);
     }
+    function renderCardBackOverlay(data) {
+  if (!data) data = loadUserData();
+  ['crbSerial', 'exCrbSerial'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = data.cardSerial || '';
+  });
+}
     function renderCardOverlay(data) {
   if (!data) data = loadUserData();
 
-  const setText = (id, val) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = val || '';
+  const setText = (ids, val) => {
+    ids.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = val || '';
+    });
   };
 
-  // เลขบัตร
-  setText('crIdNum', data.idNumber || '');
-
-  // ชื่อไทย (คำนำหน้า + ชื่อ + สกุล)
+  setText(['crIdNum', 'exCrIdNum'], data.idNumber || '');
   const thFull = [data.prefixTh, data.firstNameTh, data.lastNameTh].filter(Boolean).join(' ');
-  setText('crThName', thFull);
-
-  // ชื่ออังกฤษ (แยก first / last)
-  setText('crEnFirst', data.firstNameEn || '');
-  setText('crEnLast', data.lastNameEn || '');
-
-  // วันเกิด
-  setText('crDobTh', formatDateTh(data.dob));
-  setText('crDobEn', formatDateEn(data.dob));
-
-  // ที่อยู่
-  setText('crAddress', data.address || '');
-
-  // วันออกบัตร
-  setText('crIssueTh', formatDateTh(data.issueDate));
-  setText('crIssueEn', formatDateEn(data.issueDate));
-
-  // วันหมดอายุ
-  setText('crExpiryTh', formatDateTh(data.expiryDate));
-  setText('crExpiryEn', formatDateEn(data.expiryDate));
+  setText(['crThName', 'exCrThName'], thFull);
+  setText(['crEnFirst', 'exCrEnFirst'], data.firstNameEn || '');
+  setText(['crEnLast', 'exCrEnLast'], data.lastNameEn || '');
+  setText(['crDobTh', 'exCrDobTh'], formatDateTh(data.dob));
+  setText(['crDobEn', 'exCrDobEn'], formatDateEn(data.dob));
+  setText(['crAddress', 'exCrAddress'], data.address || '');
+  setText(['crIssueTh', 'exCrIssueTh'], formatDateTh(data.issueDate));
+  setText(['crIssueEn', 'exCrIssueEn'], formatDateEn(data.issueDate));
+  setText(['crExpiryTh', 'exCrExpiryTh'], formatDateTh(data.expiryDate));
+  setText(['crExpiryEn', 'exCrExpiryEn'], formatDateEn(data.expiryDate));
 }
 
     function applyUserData(data) {
@@ -3058,6 +3107,7 @@ function formatDateTh(str) {
 
   // 3. 🆕 เรียก render บัตร (จะเขียนในเฟส 3)
   if (typeof renderCardOverlay === 'function') renderCardOverlay(data);
+if (typeof renderCardBackOverlay === 'function') renderCardBackOverlay(data);   // 🆕
 }
 
 function fillSetupForm(data) {
@@ -3071,6 +3121,7 @@ function fillSetupForm(data) {
   document.getElementById('inputDob').value = data.dob || '';
   document.getElementById('inputIssueDate').value = data.issueDate || '';
   document.getElementById('inputExpiryDate').value = data.expiryDate || '';
+  document.getElementById('inputCardSerial').value = data.cardSerial || '';
 }
 
 function submitSetupForm() {
@@ -3084,13 +3135,13 @@ function submitSetupForm() {
   const dob = document.getElementById('inputDob').value.trim();
   const issueDate = document.getElementById('inputIssueDate').value.trim();
   const expiryDate = document.getElementById('inputExpiryDate').value.trim();
+  const cardSerial = document.getElementById('inputCardSerial').value.trim();   // 🆕
 
-  if (!firstNameTh || !lastNameTh || !firstNameEn || !lastNameEn || !idNumber || !address || !dob || !issueDate || !expiryDate) {
+  if (!firstNameTh || !lastNameTh || !firstNameEn || !lastNameEn || !idNumber || !address || !dob || !issueDate || !expiryDate || !cardSerial) {
     alert('กรุณากรอกข้อมูลให้ครบทุกช่อง');
     return;
   }
 
-  // สร้าง nameTh/nameEn แบบเต็ม (backward compat)
   const nameTh = `${prefixTh} ${firstNameTh} ${lastNameTh}`.trim();
   const nameEn = `${firstNameEn} ${lastNameEn}`.trim();
 
@@ -3098,21 +3149,25 @@ function submitSetupForm() {
     prefixTh, firstNameTh, lastNameTh,
     firstNameEn, lastNameEn,
     idNumber, address, dob, issueDate, expiryDate,
+    cardSerial,   // 🆕
     nameTh, nameEn
   });
   closeSetupPage();
 }
 
-    function openEditPage() {
-      isEditMode = true;
-      const data = loadUserData();
-      fillSetupForm(data);
-      document.getElementById('setupTitle').textContent = 'แก้ไขข้อมูลบัตรประชาชน';
-      document.getElementById('setupBackBtn').style.display = 'flex';
-      document.getElementById('btnCancelSetup').style.display = 'block';
-      document.getElementById('btnSaveSetup').textContent = 'บันทึก';
-      document.getElementById('page-setup').classList.add('active');
-    }
+    function fillSetupForm(data) {
+  document.getElementById('inputPrefixTh').value = data.prefixTh || 'นาย';
+  document.getElementById('inputFirstNameTh').value = data.firstNameTh || '';
+  document.getElementById('inputLastNameTh').value = data.lastNameTh || '';
+  document.getElementById('inputFirstNameEn').value = data.firstNameEn || '';
+  document.getElementById('inputLastNameEn').value = data.lastNameEn || '';
+  document.getElementById('inputIdNumber').value = data.idNumber || '';
+  document.getElementById('inputAddress').value = data.address || '';
+  document.getElementById('inputDob').value = data.dob || '';
+  document.getElementById('inputIssueDate').value = data.issueDate || '';
+  document.getElementById('inputExpiryDate').value = data.expiryDate || '';
+  document.getElementById('inputCardSerial').value = data.cardSerial || '';   // 🆕
+}
 
     function closeSetupPage() {
       document.getElementById('page-setup').classList.remove('active');
