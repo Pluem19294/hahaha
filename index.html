@@ -1352,6 +1352,18 @@
   /* font-size อิงความกว้างบัตร */
   font-size: calc(var(--fs) * 1cqw);
 }
+/* 👇 ซ่อนข้อความทั้งหมดเมื่อพลิกไปหลังบัตร */
+.card-inner.is-flipped .card-render {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  transition: opacity 0.2s ease;
+}
+
+/* 👇 ปิดการมองเห็นด้านหลัง (กัน mirror) */
+.card-render {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
 
 /* ค่า default ของแต่ละช่อง (แก้ --fs / left / top ได้ตรงนี้) */
 .cr-idnum     { --fs: 3.5; left: 42.5%; top: 11.0%; color: #111; }
@@ -1417,7 +1429,7 @@
           <div class="card-inner" id="myIdCard" onclick="handleCardClick(event)">
 
             <div class="card-front">
-              <img src="card-bg.png" alt="Front ID" class="card-image" id="idFrontImg" style="display: block;">
+              <img src="card-bg.webp" alt="Front ID" class="card-image" id="idFrontImg" style="display: block;">
                                            <!-- 👇 ลายน้ำแบบโฮโลแกรม -->
               <div class="watermark-container" id="watermark">
                 <div class="watermark-holo" id="watermarkHolo"></div>
@@ -1455,9 +1467,10 @@
             <div class="card-back">
               <img src="" alt="Back ID" class="card-image" id="idBackImg" style="background: #e2e8f0; display: none;">
 
-              <div id="backUploadPrompt" style="position: absolute; top:0; left:0; width:100%; height:100%; display:flex; flex-direction:column; justify-content:center; align-items:center; background: #f1f5f9; color:#64748b;">
-                <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
-                <p style="font-size: 14px;">คลิกเพื่ออัปโหลดรูปบัตรด้านหลัง</p>
+              <div id="backUploadPrompt" style="display:none; position: absolute; top:0; left:0; width:100%; height:100%;">
+  <i class="fa-solid fa-image" style="font-size: 30px; margin-bottom: 10px;"></i>
+  <p style="font-size: 14px;">คลิกเพื่ออัปโหลดรูปบัตรด้านหลัง</p>
+</div>
               </div>
 
             </div>
@@ -2407,43 +2420,29 @@
 
 
         function loadImagesFromStorage() {
-      const savedAvatar = localStorage.getItem('thaid_avatar');
-      const savedFront = localStorage.getItem('thaid_front');
-      const savedBack = localStorage.getItem('thaid_back');
+  const savedAvatar = localStorage.getItem('thaid_avatar');
+  if (savedAvatar) document.getElementById('avatarImg').style.backgroundImage = `url('${savedAvatar}')`;
 
-      if (savedAvatar) document.getElementById('avatarImg').style.backgroundImage = `url('${savedAvatar}')`;
+  // 👇 บัตรใช้ card-bg.png เป็นพื้นหลังตายตัว → ไม่ต้องโหลด savedFront/savedBack
+  const frontImg = document.getElementById('idFrontImg');
+  if (frontImg && !frontImg.src.includes('card-bg.webp')) {
+    frontImg.src = 'card-bg.webp';
+    frontImg.style.display = 'block';
+  }
 
-      if (savedFront) {
-        const img = document.getElementById('idFrontImg');
-        img.src = savedFront;
-        img.style.display = 'block';
-        document.getElementById('frontUploadPrompt').style.display = 'none';
-        hasFrontImage = true;
-      }
-
-      if (savedBack) {
-        const img = document.getElementById('idBackImg');
-        img.src = savedBack;
-        img.style.display = 'block';
-        document.getElementById('backUploadPrompt').style.display = 'none';
-        hasBackImage = true;
-      }
-
-      // 👇 ไม่มี SLOT_TYPES.forEach, savedAnn6, syncClones แล้ว
-    }
+  // 👇 ปิด prompt ทั้ง 2
+  const fp = document.getElementById('frontUploadPrompt');
+  if (fp) fp.style.display = 'none';
+  const bp = document.getElementById('backUploadPrompt');
+  if (bp) bp.style.display = 'none';
+}
 
     function handleCardClick(event) {
-      if (!isUnlocked) return;
-      event.stopPropagation();
-
-      if (!isFlipped && !hasFrontImage) {
-        document.getElementById('uploadIdFront').click();
-      } else if (isFlipped && !hasBackImage) {
-        document.getElementById('uploadIdBack').click();
-      } else {
-        flipCard();
-      }
-    }
+  if (!isUnlocked) return;
+  event.stopPropagation();
+  // 👇 คลิกบัตร = พลิกเท่านั้น (ไม่เปิด file picker)
+  flipCard();
+}
 
     function showPinModal(event) {
       if (event) event.stopPropagation();
@@ -2501,18 +2500,18 @@
     }
 
     function expandCard() {
-      if (!isUnlocked) return;
-      if (!hasFrontImage && !hasBackImage) {
-        alert("กรุณาอัปโหลดรูปบัตรก่อนขยายครับ");
-        return;
-      }
-      const frontSrc = document.getElementById('idFrontImg').src;
-      const backSrc = document.getElementById('idBackImg').src;
-      document.getElementById('expandedFrontImg').src = frontSrc || backSrc;
-      document.getElementById('expandedBackImg').src = backSrc || frontSrc;
-      document.getElementById('expandModal').style.display = 'flex';
-      document.getElementById('expandedCard').classList.remove('is-flipped');
-    }
+  if (!isUnlocked) return;
+  const frontSrc = document.getElementById('idFrontImg').src || 'card-bg.webp';
+  const backSrc = document.getElementById('idBackImg').src;
+  document.getElementById('expandedFrontImg').src = frontSrc;
+  if (backSrc && !backSrc.includes(window.location.host)) {
+    document.getElementById('expandedBackImg').src = backSrc;
+  } else {
+    document.getElementById('expandedBackImg').src = 'card-bg.webp';
+  }
+  document.getElementById('expandModal').style.display = 'flex';
+  document.getElementById('expandedCard').classList.remove('is-flipped');
+}
 
     function closeExpandCard() {
       document.getElementById('expandModal').style.display = 'none';
