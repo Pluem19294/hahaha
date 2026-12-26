@@ -1337,9 +1337,11 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  container-type: size;
+  container-type: size;   /* 👈 สำคัญ! */
   pointer-events: none;
   z-index: 3;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .card-render .cr {
@@ -1366,19 +1368,19 @@
 
 
 /* =========================================
-   🌟 บัตร Render — พิกัดใหม่ (วัดจากภาพพื้นหลังจริง 1280×803)
+   🌟 บัตร Render — พิกัดวัดพิกเซลจากภาพจริง 1056×668
    ========================================= */
-.cr-idnum     { --fs: 3.4; left: 44.5%; top: 11.0%; color: #111; font-weight: 700; }
-.cr-thname    { --fs: 3.4; left: 30.0%; top: 19.2%; color: #111; font-weight: 700; }
-.cr-enfirst   { --fs: 3.0; left: 44.5%; top: 27.4%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.cr-enlast    { --fs: 3.0; left: 44.5%; top: 31.6%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.cr-dob-th    { --fs: 3.2; left: 46.5%; top: 37.4%; color: #111; font-weight: 700; }
-.cr-dob-en    { --fs: 3.0; left: 46.5%; top: 42.6%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.cr-address   { --fs: 3.0; left: 21.0%; top: 47.8%; color: #111; white-space: normal; width: 57%; line-height: 1.25; font-weight: 700; }
-.cr-issue-th  { --fs: 2.6; left: 11.5%; top: 75.8%; color: #111; font-weight: 700; }
-.cr-issue-en  { --fs: 2.4; left: 11.5%; top: 83.8%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
-.cr-expiry-th { --fs: 2.6; left: 55.8%; top: 75.8%; color: #111; font-weight: 700; }
-.cr-expiry-en { --fs: 2.4; left: 55.8%; top: 83.8%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
+.cr-idnum     { --fs: 3.6; left: 42.0%; top: 11.5%; color: #111; font-weight: 700; }
+.cr-thname    { --fs: 3.9; left: 30.5%; top: 19.3%; color: #111; font-weight: 700; }
+.cr-enfirst   { --fs: 3.4; left: 42.0%; top: 27.5%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
+.cr-enlast    { --fs: 3.4; left: 42.0%; top: 31.6%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
+.cr-dob-th    { --fs: 3.6; left: 44.5%; top: 37.6%; color: #111; font-weight: 700; }
+.cr-dob-en    { --fs: 3.4; left: 44.5%; top: 42.6%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
+.cr-address   { --fs: 3.5; left: 20.5%; top: 47.6%; color: #111; white-space: normal; width: 58%; line-height: 1.35; font-weight: 700; }
+.cr-issue-th  { --fs: 2.8; left: 12.0%; top: 75.5%; color: #111; font-weight: 700; }
+.cr-issue-en  { --fs: 2.6; left: 12.0%; top: 84.0%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
+.cr-expiry-th { --fs: 2.8; left: 55.5%; top: 75.5%; color: #111; font-weight: 700; }
+.cr-expiry-en { --fs: 2.6; left: 55.5%; top: 84.0%; color: #1e2a78; font-family: 'Times New Roman', serif; font-weight: 700; }
 /* =========================================
    🌟 บัตรหลัง Render (ข้อความทับหลังบัตร)
    ========================================= */
